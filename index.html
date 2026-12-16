@@ -1,0 +1,2606 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HB AI Maths Video Maker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&family=Noto+Sans+Devanagari:wght@500;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            navy: {
+              950: '#040814',
+              900: '#060B19',
+              800: '#0B132B',
+              700: '#132043',
+            },
+            neon: {
+              yellow: '#FFD60A',
+              cyan: '#00F5D4',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      background-color: #060B19;
+      color: #F8FAFC;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(0, 245, 212, 0.08), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(255, 214, 10, 0.07), transparent 40%),
+        linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+    }
+    .glass-card {
+      background: rgba(11, 19, 43, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .glow-yellow {
+      box-shadow: 0 0 20px rgba(255, 214, 10, 0.25);
+    }
+    .glow-cyan {
+      box-shadow: 0 0 20px rgba(0, 245, 212, 0.22);
+    }
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #060B19; }
+    ::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+    input[type="range"] {
+      accent-color: #00F5D4;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-neon-cyan selection:text-navy-950">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 glass-card border-b border-white/10 px-3 sm:px-6 py-2.5">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-neon-cyan via-blue-500 to-neon-yellow p-[2px] shadow-lg">
+          <div class="w-full h-full bg-navy-900 rounded-[10px] flex items-center justify-center font-mono font-extrabold text-neon-yellow text-sm sm:text-base">
+            HB
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <h1 class="font-extrabold text-sm sm:text-lg tracking-tight text-white">HB AI Maths <span class="text-neon-cyan">Video Maker</span></h1>
+            <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-neon-yellow/15 text-neon-yellow border border-neon-yellow/30">Studio 1080p</span>
+          </div>
+          <p class="text-[11px] text-slate-400 hidden sm:block">Viral Shorts & Reels Math Animation Generator</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="btnProjectsModal" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition">
+          <svg class="w-4 h-4 text-neon-cyan" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+          <span class="hidden md:inline">Saved Projects</span>
+          <span id="savedCountBadge" class="px-1.5 py-0.2 rounded-full bg-neon-cyan/20 text-neon-cyan text-[10px] font-bold">0</span>
+        </button>
+
+        <button id="btnGuideModal" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition">
+          <svg class="w-4 h-4 text-neon-yellow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span class="hidden md:inline">GitHub Pages</span>
+        </button>
+
+        <button id="btnQuickExportTop" class="px-3 py-2 rounded-xl bg-gradient-to-r from-neon-yellow to-amber-400 text-navy-950 font-extrabold text-xs sm:text-sm shadow-lg glow-yellow hover:brightness-105 active:scale-95 transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span>Export Video</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Global Error / Status Toast Banner -->
+  <div id="toastBanner" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-lg rounded-2xl px-4 py-3 shadow-2xl border backdrop-blur-xl transition-all duration-300 flex items-start gap-3">
+    <span id="toastIcon" class="text-lg mt-0.5">⚠️</span>
+    <div class="flex-1 text-xs sm:text-sm font-medium" id="toastMessage">Notification message</div>
+    <button onclick="hideToast()" class="text-slate-400 hover:text-white text-sm font-bold px-1">✕</button>
+  </div>
+
+  <!-- Main Workspace Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 pb-24 lg:pb-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+    <!-- LEFT / TOP: Live Video Stage & Transport Controls (5 cols on lg) -->
+    <section class="lg:col-span-5 lg:sticky lg:top-20 flex flex-col gap-3">
+      <div class="glass-card rounded-3xl p-3 sm:p-4 shadow-2xl border border-white/10">
+        <!-- Stage Top Bar: Aspect Ratio + Verified Badge -->
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="inline-flex rounded-xl bg-navy-950/90 p-1 border border-white/10">
+            <button id="btnAspect916" onclick="setAspectRatio('9:16')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition bg-neon-cyan text-navy-950 shadow">
+              9:16 Shorts
+            </button>
+            <button id="btnAspect169" onclick="setAspectRatio('16:9')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white">
+              16:9 YouTube
+            </button>
+          </div>
+
+          <div id="verifiedBadge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold">
+            <span>✓</span>
+            <span id="verifiedText">Verified Answer</span>
+          </div>
+        </div>
+
+        <!-- Responsive Video Canvas Wrapper -->
+        <div id="canvasStageContainer" class="relative w-full mx-auto rounded-2xl overflow-hidden bg-navy-950 border border-white/15 shadow-inner flex items-center justify-center transition-all duration-300" style="max-height: 62vh; aspect-ratio: 9 / 16;">
+          <canvas id="videoCanvas" class="w-full h-full object-contain block"></canvas>
+
+          <!-- Recording Live Indicator Overlay -->
+          <div id="recordingOverlay" class="hidden absolute top-3 left-3 flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-600/90 text-white text-xs font-extrabold tracking-wide shadow-lg animate-pulse">
+            <span class="w-2.5 h-2.5 rounded-full bg-white"></span>
+            <span id="recordingStatusLabel">REC 1080P...</span>
+          </div>
+        </div>
+
+        <!-- Timeline Scrubber -->
+        <div class="mt-3 space-y-1.5">
+          <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+            <span id="timeCurrentLabel">00:00.0</span>
+            <span id="stepIndicatorLabel" class="text-neon-cyan font-bold">Step 1 / 5</span>
+            <span id="timeTotalLabel">00:12.0</span>
+          </div>
+          <input id="timelineScrubber" type="range" min="0" max="1000" value="0" class="w-full h-2 bg-navy-950 rounded-lg cursor-pointer" />
+        </div>
+
+        <!-- Transport Controls -->
+        <div class="mt-3 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <button id="btnRestart" title="Restart" class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 active:scale-95 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            </button>
+            <button id="btnPrevStep" title="Previous Step" class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 active:scale-95 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+          </div>
+
+          <button id="btnPlayPause" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-neon-cyan to-teal-400 text-navy-950 font-extrabold text-sm shadow-lg glow-cyan hover:brightness-105 active:scale-95 transition flex items-center justify-center gap-2">
+            <svg id="iconPlay" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <svg id="iconPause" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+            <span id="playPauseLabel">Play Video</span>
+          </button>
+
+          <div class="flex items-center gap-1.5">
+            <button id="btnNextStep" title="Next Step" class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 active:scale-95 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+            <button id="btnSaveProject" title="Save Project Locally" class="p-2.5 rounded-xl bg-neon-yellow/15 hover:bg-neon-yellow/25 border border-neon-yellow/30 text-neon-yellow active:scale-95 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT / BOTTOM: Studio Controls Panel (7 cols on lg) -->
+    <section class="lg:col-span-7 flex flex-col gap-4">
+
+      <!-- Desktop/Tablet Tab Bar -->
+      <div class="glass-card rounded-2xl p-1.5 grid grid-cols-5 gap-1 border border-white/10 sticky top-[60px] lg:static z-30">
+        <button data-tab="solve" class="studio-tab active-tab py-2 px-2 rounded-xl text-xs sm:text-sm font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition bg-neon-cyan/20 text-neon-cyan border border-neon-cyan/30">
+          <span>🧮</span><span>Solver</span>
+        </button>
+        <button data-tab="templates" class="studio-tab py-2 px-2 rounded-xl text-xs sm:text-sm font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition text-slate-300 hover:bg-white/5">
+          <span>⚡</span><span>Templates</span>
+        </button>
+        <button data-tab="voice" class="studio-tab py-2 px-2 rounded-xl text-xs sm:text-sm font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition text-slate-300 hover:bg-white/5">
+          <span>🎙️</span><span>Voice & Lang</span>
+        </button>
+        <button data-tab="style" class="studio-tab py-2 px-2 rounded-xl text-xs sm:text-sm font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition text-slate-300 hover:bg-white/5">
+          <span>🎨</span><span>Design</span>
+        </button>
+        <button data-tab="export" class="studio-tab py-2 px-2 rounded-xl text-xs sm:text-sm font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition text-slate-300 hover:bg-white/5">
+          <span>🎬</span><span>Export</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: SOLVER & STEPS EDITOR -->
+      <div id="tab-solve" class="tab-panel space-y-4">
+        <div class="glass-card rounded-3xl p-4 sm:p-5 border border-white/10 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
+              <span class="text-neon-yellow">1.</span> Enter Maths Question
+            </h2>
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs text-slate-400">Language:</span>
+              <select id="quickLangSelect" class="bg-navy-950 border border-white/15 rounded-xl px-2.5 py-1.5 text-xs font-bold text-neon-cyan focus:outline-none">
+                <option value="en">English</option>
+                <option value="hi">हिन्दी (Hindi)</option>
+                <option value="brx">बड़ो (Bodo)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Input Box -->
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input
+              id="mathInput"
+              type="text"
+              value="18 × 17"
+              placeholder="e.g., 18 × 17, 125 × 25, 456 ÷ 12, 85², 2x + 7 = 19, 3/4 + 2/5"
+              class="flex-1 bg-navy-950/90 border border-white/15 focus:border-neon-cyan rounded-2xl px-4 py-3.5 font-mono text-base sm:text-lg font-bold text-white placeholder-slate-500 focus:outline-none"
+            />
+            <button id="btnSolveGenerate" class="px-5 py-3.5 rounded-2xl bg-gradient-to-r from-neon-yellow to-amber-400 text-navy-950 font-extrabold text-sm sm:text-base shadow-lg glow-yellow hover:brightness-105 active:scale-95 transition flex items-center justify-center gap-2 whitespace-nowrap">
+              <span>✨ Animate Solution</span>
+            </button>
+          </div>
+
+          <!-- Quick Try Examples -->
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Tap to test instant math tricks:</p>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="quickFill('18 × 17')" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-neon-cyan/20 hover:text-neon-cyan border border-white/10 text-xs font-mono font-bold transition">18 × 17</button>
+              <button onclick="quickFill('125 × 25')" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-neon-cyan/20 hover:text-neon-cyan border border-white/10 text-xs font-mono font-bold transition">125 × 25</button>
+              <button onclick="quickFill('456 ÷ 12')" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-neon-cyan/20 hover:text-neon-cyan border border-white/10 text-xs font-mono font-bold transition">456 ÷ 12</button>
+              <button onclick="quickFill('85²')" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-neon-cyan/20 hover:text-neon-cyan border border-white/10 text-xs font-mono font-bold transition">85² Trick</button>
+              <button onclick="quickFill('2x + 7 = 19')" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-neon-cyan/20 hover:text-neon-cyan border border-white/10 text-xs font-mono font-bold transition">2x + 7 = 19</button>
+              <button onclick="quickFill('3/4 + 2/5')" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-neon-cyan/20 hover:text-neon-cyan border border-white/10 text-xs font-mono font-bold transition">3/4 + 2/5</button>
+              <button onclick="quickFill('Circle r = 7')" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-neon-cyan/20 hover:text-neon-cyan border border-white/10 text-xs font-mono font-bold transition">Circle r = 7</button>
+            </div>
+          </div>
+
+          <!-- Optional AI Deep Solve & Translate Bar -->
+          <div class="pt-2 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="text-xs text-slate-400">
+              <span class="text-neon-cyan font-bold">Smart Engine:</span> Instant verified Vedic & step-by-step math solver + optional Gemini AI enhancement.
+            </div>
+            <button id="btnAiEnhance" class="px-3.5 py-2 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/30 text-indigo-200 text-xs font-bold flex items-center justify-center gap-1.5 transition whitespace-nowrap">
+              <span>🤖 AI Deep Solve & Translate</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step-by-Step Script & Formula Editor -->
+        <div class="glass-card rounded-3xl p-4 sm:p-5 border border-white/10 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-extrabold text-white">Animated Steps & Narration Script</h3>
+              <p class="text-xs text-slate-400">Edit any step formula or explanation text below — updates video & voice immediately.</p>
+            </div>
+            <button id="btnAddCustomStep" class="px-3 py-1.5 rounded-xl bg-neon-cyan/15 hover:bg-neon-cyan/25 border border-neon-cyan/30 text-neon-cyan text-xs font-bold">
+              + Add Step
+            </button>
+          </div>
+
+          <div id="stepsListContainer" class="space-y-2.5 max-h-[420px] overflow-y-auto pr-1">
+            <!-- Dynamically populated step cards -->
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: TEMPLATES LIBRARY -->
+      <div id="tab-templates" class="tab-panel hidden space-y-4">
+        <div class="glass-card rounded-3xl p-4 sm:p-5 border border-white/10 space-y-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-white">Viral Maths Video Templates</h2>
+            <p class="text-xs text-slate-400">Tap any template to load pre-built animations, arrows, geometry diagrams, and multi-language explanations.</p>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div class="flex flex-wrap gap-1.5" id="templateCategoryFilters">
+            <button onclick="filterTemplates('all')" class="tpl-cat-btn px-3 py-1.5 rounded-xl bg-neon-cyan text-navy-950 text-xs font-extrabold">All Tricks</button>
+            <button onclick="filterTemplates('multiplication')" class="tpl-cat-btn px-3 py-1.5 rounded-xl bg-white/5 text-slate-300 text-xs font-bold">Multiplication</button>
+            <button onclick="filterTemplates('division')" class="tpl-cat-btn px-3 py-1.5 rounded-xl bg-white/5 text-slate-300 text-xs font-bold">Division</button>
+            <button onclick="filterTemplates('powers')" class="tpl-cat-btn px-3 py-1.5 rounded-xl bg-white/5 text-slate-300 text-xs font-bold">Squares & Cubes</button>
+            <button onclick="filterTemplates('algebra')" class="tpl-cat-btn px-3 py-1.5 rounded-xl bg-white/5 text-slate-300 text-xs font-bold">Algebra</button>
+            <button onclick="filterTemplates('geometry')" class="tpl-cat-btn px-3 py-1.5 rounded-xl bg-white/5 text-slate-300 text-xs font-bold">Geometry</button>
+          </div>
+
+          <div id="templatesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: VOICE & LANGUAGES -->
+      <div id="tab-voice" class="tab-panel hidden space-y-4">
+        <div class="glass-card rounded-3xl p-4 sm:p-5 border border-white/10 space-y-4">
+          <h2 class="text-base sm:text-lg font-extrabold text-white">Language & Synchronized Voice Narration</h2>
+
+          <!-- Language Selector Cards -->
+          <div class="grid grid-cols-3 gap-2.5">
+            <button onclick="setLanguage('en')" id="langCard-en" class="lang-card p-3 rounded-2xl border border-neon-cyan bg-neon-cyan/15 text-left transition">
+              <div class="text-lg mb-1">🇬🇧</div>
+              <div class="font-extrabold text-sm text-white">English</div>
+              <div class="text-[11px] text-neon-cyan">Global / Indian</div>
+            </button>
+            <button onclick="setLanguage('hi')" id="langCard-hi" class="lang-card p-3 rounded-2xl border border-white/10 bg-white/5 text-left transition">
+              <div class="text-lg mb-1">🇮🇳</div>
+              <div class="font-extrabold text-sm text-white">हिन्दी</div>
+              <div class="text-[11px] text-slate-400">Hindi Explanation</div>
+            </button>
+            <button onclick="setLanguage('brx')" id="langCard-brx" class="lang-card p-3 rounded-2xl border border-white/10 bg-white/5 text-left transition">
+              <div class="text-lg mb-1">🏔️</div>
+              <div class="font-extrabold text-sm text-white">बड़ो (Bodo)</div>
+              <div class="text-[11px] text-slate-400">Bodo Script & Voice</div>
+            </button>
+          </div>
+
+          <!-- Voice Enable Toggle & Gender Filter -->
+          <div class="p-3.5 rounded-2xl bg-navy-950/80 border border-white/10 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-sm font-bold text-white">Auto Text-to-Speech Narration</div>
+                <div class="text-xs text-slate-400">Speaks each step in sync with the video animation</div>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input id="toggleTts" type="checkbox" checked class="sr-only peer">
+                <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-neon-cyan"></div>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-white/10">
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">Voice Persona (Male / Female)</label>
+                <select id="voiceGenderSelect" class="w-full bg-navy-900 border border-white/15 rounded-xl px-3 py-2 text-xs font-bold text-white">
+                  <option value="female">Female Teacher Voice</option>
+                  <option value="male">Male Teacher Voice</option>
+                  <option value="auto">Auto Best Available</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">System TTS Voice</label>
+                <select id="systemVoiceSelect" class="w-full bg-navy-900 border border-white/15 rounded-xl px-3 py-2 text-xs font-bold text-white">
+                  <option value="">Loading browser voices...</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 pt-1">
+              <div class="flex-1">
+                <div class="flex justify-between text-xs text-slate-400 mb-1">
+                  <span>Voice Speed</span>
+                  <span id="ttsRateLabel" class="font-mono text-neon-cyan">1.0x</span>
+                </div>
+                <input id="ttsRateSlider" type="range" min="0.7" max="1.4" step="0.05" value="1.0" class="w-full">
+              </div>
+              <button id="btnTestVoice" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-white border border-white/10">
+                🔊 Test Voice
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: VISUAL EDITOR & BRANDING -->
+      <div id="tab-style" class="tab-panel hidden space-y-4">
+        <div class="glass-card rounded-3xl p-4 sm:p-5 border border-white/10 space-y-4">
+          <h2 class="text-base sm:text-lg font-extrabold text-white">Video Styling, Speed & Channel Branding</h2>
+
+          <!-- Channel Name & Logo -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">Channel Name Watermark</label>
+              <input id="channelNameInput" type="text" value="HB Maths Tricks" maxlength="32" class="w-full bg-navy-950 border border-white/15 rounded-xl px-3 py-2.5 text-sm font-bold text-white focus:border-neon-cyan focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">Channel Logo (PNG/JPG)</label>
+              <div class="flex items-center gap-2">
+                <label class="flex-1 cursor-pointer px-3 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-dashed border-white/25 text-xs font-bold text-center text-slate-200 transition">
+                  <span>📁 Upload Logo</span>
+                  <input id="channelLogoInput" type="file" accept="image/*" class="hidden">
+                </label>
+                <button id="btnClearLogo" class="px-3 py-2.5 rounded-xl bg-red-500/15 text-red-300 text-xs font-bold border border-red-500/20">Reset</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Animation Speed & Step Duration -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-2xl bg-navy-950/70 border border-white/10">
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1">
+                <span class="text-slate-300">Animation Speed</span>
+                <span id="animSpeedLabel" class="font-mono text-neon-cyan">1.0x</span>
+              </div>
+              <input id="animSpeedSlider" type="range" min="0.5" max="2.0" step="0.1" value="1.0" class="w-full">
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1">
+                <span class="text-slate-300">Seconds Per Step</span>
+                <span id="stepDurationLabel" class="font-mono text-neon-yellow">2.4s</span>
+              </div>
+              <input id="stepDurationSlider" type="range" min="1.5" max="5.0" step="0.1" value="2.4" class="w-full">
+            </div>
+          </div>
+
+          <!-- Color Palette & Background Theme -->
+          <div class="space-y-3">
+            <label class="block text-xs font-bold text-slate-300">Glowing Number & Highlight Colors</label>
+            <div class="grid grid-cols-3 gap-2.5">
+              <div class="p-2.5 rounded-2xl bg-navy-950/80 border border-white/10 flex items-center justify-between">
+                <span class="text-xs font-semibold text-slate-300">Numbers</span>
+                <input id="colorPrimaryInput" type="color" value="#FFFFFF" class="w-8 h-8 rounded-lg bg-transparent border-0 cursor-pointer">
+              </div>
+              <div class="p-2.5 rounded-2xl bg-navy-950/80 border border-white/10 flex items-center justify-between">
+                <span class="text-xs font-semibold text-slate-300">Arrows/Box</span>
+                <input id="colorAccentInput" type="color" value="#00F5D4" class="w-8 h-8 rounded-lg bg-transparent border-0 cursor-pointer">
+              </div>
+              <div class="p-2.5 rounded-2xl bg-navy-950/80 border border-white/10 flex items-center justify-between">
+                <span class="text-xs font-semibold text-slate-300">Answer</span>
+                <input id="colorHighlightInput" type="color" value="#FFD60A" class="w-8 h-8 rounded-lg bg-transparent border-0 cursor-pointer">
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button onclick="applyColorPreset('#060B19', '#FFFFFF', '#00F5D4', '#FFD60A')" class="px-3 py-1.5 rounded-xl bg-navy-950 border border-neon-cyan/40 text-xs font-bold text-neon-cyan">Navy & Cyan (Default)</button>
+              <button onclick="applyColorPreset('#0F0722', '#FFFFFF', '#F472B6', '#FACC15')" class="px-3 py-1.5 rounded-xl bg-purple-950/70 border border-pink-400/40 text-xs font-bold text-pink-300">Royal Neon</button>
+              <button onclick="applyColorPreset('#04130D', '#ECFDF5', '#34D399', '#FDE047')" class="px-3 py-1.5 rounded-xl bg-emerald-950/70 border border-emerald-400/40 text-xs font-bold text-emerald-300">Chalkboard Pro</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: VIDEO EXPORT (1080p MP4 / WebM) -->
+      <div id="tab-export" class="tab-panel hidden space-y-4">
+        <div class="glass-card rounded-3xl p-4 sm:p-5 border border-white/10 space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-white">Export HD Maths Video</h2>
+              <p class="text-xs text-slate-400">Renders directly from the 1080p canvas using hardware-accelerated MediaRecorder.</p>
+            </div>
+            <span id="supportedCodecBadge" class="px-2.5 py-1 rounded-full bg-neon-cyan/15 border border-neon-cyan/30 text-neon-cyan text-[11px] font-mono font-bold">
+              Detecting...
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-3 rounded-2xl bg-navy-950/80 border border-white/10">
+              <label class="block text-xs font-bold text-slate-300 mb-1">Output Resolution</label>
+              <select id="exportResolutionSelect" class="w-full bg-navy-900 border border-white/15 rounded-xl px-3 py-2 text-xs font-bold text-white">
+                <option value="1080">1080p Full HD (1080×1920 / 1920×1080)</option>
+                <option value="720">720p HD Fast Export (720×1280 / 1280×720)</option>
+              </select>
+            </div>
+            <div class="p-3 rounded-2xl bg-navy-950/80 border border-white/10">
+              <label class="block text-xs font-bold text-slate-300 mb-1">Container Format</label>
+              <select id="exportFormatSelect" class="w-full bg-navy-900 border border-white/15 rounded-xl px-3 py-2 text-xs font-bold text-white">
+                <option value="auto">Auto Best (MP4 if supported / WebM)</option>
+                <option value="mp4">MP4 (H.264 / AVC when supported)</option>
+                <option value="webm">WebM (VP9 / VP8 Universal)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div id="exportProgressBox" class="hidden p-4 rounded-2xl bg-navy-950 border border-neon-yellow/30 space-y-2">
+            <div class="flex justify-between text-xs font-bold">
+              <span class="text-neon-yellow" id="exportProgressText">Rendering animation frames...</span>
+              <span class="font-mono text-white" id="exportPercentText">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+              <div id="exportProgressBar" class="h-full bg-gradient-to-r from-neon-cyan to-neon-yellow transition-all duration-150" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <button id="btnStartExport" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-neon-yellow via-amber-400 to-yellow-300 text-navy-950 font-extrabold text-sm sm:text-base shadow-xl glow-yellow hover:brightness-105 active:scale-98 transition flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            <span>Render & Download Video</span>
+          </button>
+
+          <!-- Download Result Card -->
+          <div id="downloadResultCard" class="hidden p-4 rounded-2xl bg-emerald-500/10 border border-emerald-400/30 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div>
+              <div class="text-sm font-extrabold text-emerald-300">✅ Video Ready for Download!</div>
+              <div id="downloadMetaText" class="text-xs text-slate-300 mt-0.5">1080×1920 • 30 FPS</div>
+            </div>
+            <a id="downloadVideoLink" download="HB-Maths-Trick.mp4" class="w-full sm:w-auto text-center px-5 py-2.5 rounded-xl bg-emerald-400 text-navy-950 font-extrabold text-xs sm:text-sm shadow-lg hover:brightness-105 transition">
+              ⬇ Save Video File
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Saved Projects Modal -->
+  <div id="projectsModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl max-w-lg w-full p-5 border border-white/15 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-white">Saved Local Projects</h3>
+        <button onclick="closeModal('projectsModal')" class="w-8 h-8 rounded-full bg-white/10 text-slate-300 hover:text-white font-bold">✕</button>
+      </div>
+      <div id="savedProjectsList" class="space-y-2 max-h-80 overflow-y-auto pr-1">
+        <!-- Populated from localStorage -->
+      </div>
+      <div class="flex justify-end">
+        <button onclick="closeModal('projectsModal')" class="px-4 py-2 rounded-xl bg-white/10 text-xs font-bold text-white">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GitHub Pages Publishing Instructions Modal -->
+  <div id="guideModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl max-w-xl w-full p-5 sm:p-6 border border-white/15 shadow-2xl space-y-4 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-neon-yellow">🚀 Publish on GitHub Pages (Free Hosting)</h3>
+        <button onclick="closeModal('guideModal')" class="w-8 h-8 rounded-full bg-white/10 text-slate-300 hover:text-white font-bold">✕</button>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+        You can host <strong>HB AI Maths Video Maker</strong> online for free and use it like an app on any Android phone or desktop browser:
+      </p>
+      <ol class="space-y-3 text-xs sm:text-sm text-slate-200 list-decimal list-inside bg-navy-950/80 p-4 rounded-2xl border border-white/10">
+        <li><strong class="text-neon-cyan">Save this file:</strong> Download or save this complete single-file web application as <code class="px-1.5 py-0.5 rounded bg-white/10 font-mono text-neon-yellow">index.html</code>.</li>
+        <li><strong class="text-neon-cyan">Create a GitHub Repository:</strong> Sign in at <span class="underline">github.com</span>, click <strong>+ → New repository</strong>, name it <code class="px-1.5 py-0.5 rounded bg-white/10 font-mono">hb-maths-video-maker</code>, set it to <strong>Public</strong>, and click <strong>Create repository</strong>.</li>
+        <li><strong class="text-neon-cyan">Upload index.html:</strong> Click <strong>Add file → Upload files</strong>, drag & drop your <code class="font-mono text-neon-yellow">index.html</code> file, and click <strong>Commit changes</strong>.</li>
+        <li><strong class="text-neon-cyan">Enable GitHub Pages:</strong> Go to your repository’s <strong>Settings → Pages</strong> (left sidebar). Under <em>Build and deployment → Branch</em>, select <strong>main</strong> and folder <strong>/(root)</strong>, then click <strong>Save</strong>.</li>
+        <li><strong class="text-neon-cyan">Open on Android:</strong> Wait ~60 seconds and open <code class="px-1.5 py-0.5 rounded bg-white/10 font-mono text-emerald-300">https://YOUR-USERNAME.github.io/hb-maths-video-maker/</code> in Chrome on Android, then tap <strong>⋮ → Add to Home screen</strong>!</li>
+      </ol>
+      <div class="flex justify-end">
+        <button onclick="closeModal('guideModal')" class="px-5 py-2.5 rounded-xl bg-neon-cyan text-navy-950 text-xs font-extrabold">Got It!</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. APPLICATION STATE & LOCALIZATION DICTIONARIES (ENGLISH, HINDI, BODO)
+    // =========================================================================
+    const I18N = {
+      en: {
+        titlePrefix: "FAST MATHS TRICK",
+        stepLabel: "Step",
+        finalLabel: "FINAL ANSWER",
+        verified: "Verified ✓",
+        followCta: "Follow for Daily Maths Tricks!",
+        vedicMulIntro: (a, b, base) => `Multiply ${a} × ${b} using the Base ${base} shortcut trick!`,
+        vedicDiffs: (a, b, d1, d2) => `${a} is +${d1} above ${a - d1}, and ${b} is +${d2} above ${b - d2}.`,
+        vedicCross: (a, d2, crossSum) => `Cross-add diagonally: ${a} + ${d2} = ${crossSum}.`,
+        vedicBaseMul: (crossSum, base, leftPart) => `Multiply ${crossSum} by base ${base} to get ${leftPart}.`,
+        vedicUnitsMul: (d1, d2, rightPart) => `Multiply the extra digits: ${d1} × ${d2} = ${rightPart}.`,
+        vedicFinal: (leftPart, rightPart, ans) => `Add ${leftPart} + ${rightPart} = ${ans}. Done in seconds!`,
+      },
+      hi: {
+        titlePrefix: "शानदार गणित ट्रिक",
+        stepLabel: "चरण",
+        finalLabel: "सही उत्तर",
+        verified: "सत्यापित ✓",
+        followCta: "रोज़ाना मैथ्स ट्रिक्स के लिए फॉलो करें!",
+        vedicMulIntro: (a, b, base) => `आधार ${base} की आसान ट्रिक से ${a} × ${b} हल करें!`,
+        vedicDiffs: (a, b, d1, d2) => `${a} में +${d1} और ${b} में +${d2} ज़्यादा हैं।`,
+        vedicCross: (a, d2, crossSum) => `तिरछा जोड़ें: ${a} + ${d2} = ${crossSum}।`,
+        vedicBaseMul: (crossSum, base, leftPart) => `${crossSum} को ${base} से गुणा करें = ${leftPart}।`,
+        vedicUnitsMul: (d1, d2, rightPart) => `इकाई अंकों का गुणा करें: ${d1} × ${d2} = ${rightPart}।`,
+        vedicFinal: (leftPart, rightPart, ans) => `दोनों को जोड़ें: ${leftPart} + ${rightPart} = ${ans}!`,
+      },
+      brx: {
+        titlePrefix: "गोख्रै सानखान्थि आदब",
+        stepLabel: "आगान",
+        finalLabel: "थार फिननाय",
+        verified: "थार नायबिजिरनाय ✓",
+        followCta: "सानफ्रोमबो सानखान्थि आदबनि थाखाय फलो खालाम!",
+        vedicMulIntro: (a, b, base) => `गुदि ${base} आदबजों ${a} × ${b} खौ सानजाबनाय!`,
+        vedicDiffs: (a, b, d1, d2) => `${a} आव +${d1} आरो ${b} आव +${d2} बारा दं।`,
+        vedicCross: (a, d2, crossSum) => `खोना-खोनि दाजाब: ${a} + ${d2} = ${crossSum}।`,
+        vedicBaseMul: (crossSum, base, leftPart) => `${crossSum} खौ ${base} जों सानजाब = ${leftPart}।`,
+        vedicUnitsMul: (d1, d2, rightPart) => `उननि अनजिमाफोरखौ सानजाब: ${d1} × ${d2} = ${rightPart}।`,
+        vedicFinal: (leftPart, rightPart, ans) => `दाजाबदेर: ${leftPart} + ${rightPart} = ${ans}!`,
+      }
+    };
+
+    const APP_STATE = {
+      question: "18 × 17",
+      category: "Multiplication Trick",
+      verifiedAnswer: "306",
+      lang: "en",
+      aspectRatio: "9:16", // '9:16' or '16:9'
+      channelName: "HB Maths Tricks",
+      logoImage: null,
+      colors: {
+        bg: "#060B19",
+        primary: "#FFFFFF",
+        accent: "#00F5D4",
+        highlight: "#FFD60A"
+      },
+      animSpeed: 1.0,
+      stepDuration: 2.4, // seconds per step
+      isPlaying: false,
+      currentTime: 0, // seconds
+      lastFrameTimestamp: 0,
+      lastSpokenStepIndex: -1,
+      ttsEnabled: true,
+      ttsRate: 1.0,
+      voiceGender: "female",
+      selectedVoiceURI: "",
+      steps: [],
+      particles: []
+    };
+
+    // =========================================================================
+    // 2. DETERMINISTIC STEP-BY-STEP MATHS SOLVER & VISUAL DIAGRAM GENERATOR
+    // =========================================================================
+    function gcd(a, b) {
+      a = Math.abs(a); b = Math.abs(b);
+      while (b) { [a, b] = [b, a % b]; }
+      return a || 1;
+    }
+
+    function solveMathProblem(rawInput, lang = APP_STATE.lang) {
+      const q = rawInput.trim();
+      const t = I18N[lang] || I18N.en;
+      if (!q) throw new Error("Please enter a maths question first.");
+
+      // Normalize operators
+      const norm = q.replace(/x/gi, (m, offset, str) => {
+        // Keep 'x' if it's an algebra variable like 2x + 7 = 19, otherwise treat 'x' between numbers as multiplication
+        const prev = str[offset - 1] || "";
+        const next = str[offset + 1] || "";
+        if (/\d/.test(prev) && /\s|\d/.test(next) && !q.includes("=")) return "×";
+        return m;
+      }).replace(/\*/g, "×").replace(/\//g, (m) => {
+        // Keep '/' for fractions if + or - exists
+        if (/[+-]/.test(q) && !q.includes("÷")) return "/";
+        return "÷";
+      });
+
+      // CASE 1: Square Trick (e.g., 85² or 85^2)
+      const sqMatch = norm.match(/^(\d+)\s*(?:²|\^2)$/);
+      if (sqMatch) {
+        const n = parseInt(sqMatch[1], 10);
+        const ans = n * n;
+        if (n % 10 === 5 && n >= 15) {
+          const tens = Math.floor(n / 10);
+          const nextTens = tens + 1;
+          const left = tens * nextTens;
+          return {
+            question: `${n}²`,
+            category: lang === 'hi' ? 'वर्ग ट्रिक (Square Trick)' : lang === 'brx' ? 'बर्ग आदब (Square Trick)' : 'Square Ending in 5 Trick',
+            verifiedAnswer: String(ans),
+            steps: [
+              {
+                formula: `${n}² = ${n} × ${n}`,
+                subFormula: `Ends in 5 → Split [${tens} | 5]`,
+                visualType: "split",
+                boxHighlight: true,
+                narration: {
+                  en: `To square ${n}, split the tens digit ${tens} and the ending digit 5.`,
+                  hi: `${n} का वर्ग करने के लिए दहाई अंक ${tens} और 5 को अलग करें।`,
+                  brx: `${n} नि बर्ग दिहुननो थाखाय ${tens} आरो 5 खौ आलादा खालाम।`
+                }[lang]
+              },
+              {
+                formula: `${tens} × (${tens} + 1) = ${tens} × ${nextTens} = ${left}`,
+                subFormula: `First part = ${left}`,
+                visualType: "arrow_down",
+                boxHighlight: true,
+                narration: {
+                  en: `Multiply ${tens} by the next number ${nextTens}, which gives ${left}.`,
+                  hi: `${tens} को अगली संख्या ${nextTens} से गुणा करें: ${tens} × ${nextTens} = ${left}।`,
+                  brx: `${tens} खौ उननि अनजिमा ${nextTens} जों सानजाब: ${left}।`
+                }[lang]
+              },
+              {
+                formula: `5² = 25`,
+                subFormula: `Last two digits are always 25`,
+                visualType: "box",
+                boxHighlight: true,
+                narration: {
+                  en: `Now square 5 to get 25 for the right side.`,
+                  hi: `अब 5 का वर्ग करें: 5 × 5 = 25।`,
+                  brx: `दा 5 नि बर्ग दिहुन: 5 × 5 = 25।`
+                }[lang]
+              },
+              {
+                formula: `${n}² = ${ans}`,
+                subFormula: `Combine [${left}][25] → ${ans}`,
+                isFinal: true,
+                narration: {
+                  en: `Join ${left} and 25 together. The verified answer is ${ans}!`,
+                  hi: `${left} और 25 को मिलाएं। सही उत्तर ${ans} है!`,
+                  brx: `${left} आरो 25 खौ ज' खालाम। थार फिननाया जाबाय ${ans}!`
+                }[lang]
+              }
+            ]
+          };
+        } else {
+          // General (a + b)^2 identity
+          const base = Math.round(n / 10) * 10;
+          const diff = n - base;
+          const p1 = base * base;
+          const p2 = 2 * base * diff;
+          const p3 = diff * diff;
+          return {
+            question: `${n}²`,
+            category: 'Algebraic Square Trick',
+            verifiedAnswer: String(ans),
+            steps: [
+              {
+                formula: `${n}² = (${base} ${diff >= 0 ? '+' : '-'} ${Math.abs(diff)})²`,
+                subFormula: `Use (a ± b)² = a² ± 2ab + b²`,
+                boxHighlight: true,
+                narration: {
+                  en: `Rewrite ${n} as ${base} ${diff >= 0 ? 'plus' : 'minus'} ${Math.abs(diff)}.`,
+                  hi: `${n} को ${base} ${diff >= 0 ? '+' : '-'} ${Math.abs(diff)} के रूप में लिखें।`,
+                  brx: `${n} खौ ${base} ${diff >= 0 ? '+' : '-'} ${Math.abs(diff)} महरै लिर।`
+                }[lang]
+              },
+              {
+                formula: `${base}² + 2(${base})(${diff}) + (${diff})²`,
+                subFormula: `= ${p1} ${p2 >= 0 ? '+' : '-'} ${Math.abs(p2)} + ${p3}`,
+                visualType: "arrow_down",
+                narration: {
+                  en: `Expand the terms: ${p1}, ${p2}, and ${p3}.`,
+                  hi: `पदों को हल करें: ${p1}, ${p2} और ${p3}।`,
+                  brx: `बेफोरखौ सानना दिहुन: ${p1}, ${p2} आरो ${p3}।`
+                }[lang]
+              },
+              {
+                formula: `${n}² = ${ans}`,
+                subFormula: `Verified Result`,
+                isFinal: true,
+                narration: {
+                  en: `Combine the numbers to get the final answer ${ans}.`,
+                  hi: `सभी को जोड़ने पर सही उत्तर ${ans} आता है।`,
+                  brx: `गासैखौबो दाजाबदेरनायनि उनाव थार फिननाया जाबाय ${ans}।`
+                }[lang]
+              }
+            ]
+          };
+        }
+      }
+
+      // CASE 2: Cube Trick (e.g., 12³ or 12^3)
+      const cubeMatch = norm.match(/^(\d+)\s*(?:³|\^3)$/);
+      if (cubeMatch) {
+        const n = parseInt(cubeMatch[1], 10);
+        const ans = n * n * n;
+        const sq = n * n;
+        return {
+          question: `${n}³`,
+          category: 'Cube Calculation',
+          verifiedAnswer: String(ans),
+          steps: [
+            {
+              formula: `${n}³ = ${n} × ${n} × ${n}`,
+              subFormula: `First find ${n}²`,
+              boxHighlight: true,
+              narration: {
+                en: `To find ${n} cubed, multiply ${n} by itself three times.`,
+                hi: `${n} का घन निकालने के लिए ${n} को तीन बार गुणा करें।`,
+                brx: `${n} नि घन दिहुननो थाखाय ${n} खौ खेबथाम सानजाब।`
+              }[lang]
+            },
+            {
+              formula: `${n} × ${n} = ${sq}`,
+              subFormula: `Step 1 Square`,
+              visualType: "arrow_down",
+              narration: {
+                en: `First, ${n} times ${n} equals ${sq}.`,
+                hi: `पहले ${n} × ${n} = ${sq}।`,
+                brx: `गिबियाव ${n} × ${n} = ${sq}।`
+              }[lang]
+            },
+            {
+              formula: `${sq} × ${n} = ${ans}`,
+              subFormula: `Final Cube Value`,
+              isFinal: true,
+              narration: {
+                en: `Now multiply ${sq} by ${n} to get ${ans}.`,
+                hi: `अब ${sq} को ${n} से गुणा करें, उत्तर ${ans} है।`,
+                brx: `दा ${sq} खौ ${n} जों सानजाब, थार फिननाया ${ans}।`
+              }[lang]
+            }
+          ]
+        };
+      }
+
+      // CASE 3: Multiplication (e.g., 18 × 17, 125 × 25)
+      const mulMatch = norm.match(/^(\d+(?:\.\d+)?)\s*×\s*(\d+(?:\.\d+)?)$/);
+      if (mulMatch) {
+        const a = parseFloat(mulMatch[1]);
+        const b = parseFloat(mulMatch[2]);
+        const ans = Number((a * b).toPrecision(12));
+
+        // Special Vedic Base Trick for integers near 10, 20, 100
+        if (Number.isInteger(a) && Number.isInteger(b) && a >= 11 && a <= 29 && b >= 11 && b <= 29 && Math.abs(a - b) <= 12) {
+          const base = a >= 20 && b >= 20 ? 20 : 10;
+          const d1 = a - base;
+          const d2 = b - base;
+          const crossSum = a + d2;
+          const leftPart = crossSum * base;
+          const rightPart = d1 * d2;
+          return {
+            question: `${a} × ${b}`,
+            category: lang === 'hi' ? 'वैदिक गुणा ट्रिक' : lang === 'brx' ? 'बेदिक सानजाबनाय आदब' : 'Vedic Multiplication Trick',
+            verifiedAnswer: String(ans),
+            steps: [
+              {
+                formula: `${a}   (+${d1})`,
+                subFormula: `${b}   (+${d2})   [Base ${base}]`,
+                visualType: "cross_setup",
+                operands: { a, b, d1, d2, base },
+                narration: t.vedicDiffs(a, b, d1, d2)
+              },
+              {
+                formula: `${a} + ${d2} = ${crossSum}`,
+                subFormula: `Cross Add Diagonally`,
+                visualType: "cross_arrow",
+                operands: { a, b, d1, d2, crossSum },
+                boxHighlight: true,
+                narration: t.vedicCross(a, d2, crossSum)
+              },
+              {
+                formula: `${crossSum} × ${base} = ${leftPart}`,
+                subFormula: `Multiply by Base ${base}`,
+                visualType: "arrow_down",
+                boxHighlight: true,
+                narration: t.vedicBaseMul(crossSum, base, leftPart)
+              },
+              {
+                formula: `(${d1}) × (${d2}) = ${rightPart}`,
+                subFormula: `Multiply Surplus Digits`,
+                boxHighlight: true,
+                narration: t.vedicUnitsMul(d1, d2, rightPart)
+              },
+              {
+                formula: `${a} × ${b} = ${ans}`,
+                subFormula: `${leftPart} + ${rightPart} = ${ans}`,
+                isFinal: true,
+                narration: t.vedicFinal(leftPart, rightPart, ans)
+              }
+            ]
+          };
+        }
+
+        // Special × 25 or × 125 Shortcut
+        if (Number.isInteger(a) && (b === 25 || a === 25)) {
+          const other = b === 25 ? a : b;
+          const step1 = other * 100;
+          return {
+            question: `${a} × ${b}`,
+            category: 'Fast ×25 Shortcut Trick',
+            verifiedAnswer: String(ans),
+            steps: [
+              {
+                formula: `${other} × 25 = ${other} × (100 ÷ 4)`,
+                subFormula: `Replace 25 with 100 ÷ 4`,
+                boxHighlight: true,
+                narration: {
+                  en: `Fast trick: multiplying by 25 is the same as multiplying by 100 and dividing by 4!`,
+                  hi: `आसान ट्रिक: 25 से गुणा करने के लिए 100 से गुणा करें और 4 से भाग दें!`,
+                  brx: `गोख्रै आदब: 25 जों सानजाबनो थाखाय 100 जों सानजाब आरो 4 जों रान!`
+                }[lang]
+              },
+              {
+                formula: `${other} × 100 = ${step1}`,
+                subFormula: `Add two zeros`,
+                visualType: "arrow_down",
+                narration: {
+                  en: `First multiply ${other} by 100 to get ${step1}.`,
+                  hi: `पहले ${other} को 100 से गुणा करें: ${step1}।`,
+                  brx: `गिबियाव ${other} खौ 100 जों सानजाब = ${step1}।`
+                }[lang]
+              },
+              {
+                formula: `${step1} ÷ 4 = ${ans}`,
+                subFormula: `Divide by 4`,
+                boxHighlight: true,
+                narration: {
+                  en: `Now divide ${step1} by 4, which equals ${ans}.`,
+                  hi: `अब ${step1} को 4 से भाग दें: ${ans}।`,
+                  brx: `दा ${step1} खौ 4 जों रान = ${ans}।`
+                }[lang]
+              },
+              {
+                formula: `${a} × ${b} = ${ans}`,
+                subFormula: `Verified Answer`,
+                isFinal: true,
+                narration: {
+                  en: `So ${a} times ${b} is ${ans}!`,
+                  hi: `इसलिए ${a} × ${b} का सही उत्तर ${ans} है!`,
+                  brx: `बेखायनो ${a} × ${b} नि थार फिननाया जाबाय ${ans}!`
+                }[lang]
+              }
+            ]
+          };
+        }
+
+        // General Place-Value Breakdown Multiplication
+        const bTens = Math.floor(b / 10) * 10;
+        const bOnes = Number((b - bTens).toPrecision(10));
+        if (bTens > 0 && bOnes > 0) {
+          const p1 = Number((a * bTens).toPrecision(12));
+          const p2 = Number((a * bOnes).toPrecision(12));
+          return {
+            question: `${a} × ${b}`,
+            category: 'Mental Split Multiplication',
+            verifiedAnswer: String(ans),
+            steps: [
+              {
+                formula: `${a} × (${bTens} + ${bOnes})`,
+                subFormula: `Split ${b} into ${bTens} + ${bOnes}`,
+                boxHighlight: true,
+                narration: {
+                  en: `Split ${b} into ${bTens} plus ${bOnes} for fast mental multiplication.`,
+                  hi: `आसान गुणा के लिए ${b} को ${bTens} + ${bOnes} में बाँटें।`,
+                  brx: `गोरलैयै सानजाबनो थाखाय ${b} खौ ${bTens} + ${bOnes} आव बोखाव।`
+                }[lang]
+              },
+              {
+                formula: `${a} × ${bTens} = ${p1}`,
+                subFormula: `First partial product`,
+                visualType: "arrow_down",
+                narration: {
+                  en: `Multiply ${a} by ${bTens} to get ${p1}.`,
+                  hi: `${a} को ${bTens} से गुणा करें: ${p1}।`,
+                  brx: `${a} खौ ${bTens} जों सानजाब = ${p1}।`
+                }[lang]
+              },
+              {
+                formula: `${a} × ${bOnes} = ${p2}`,
+                subFormula: `Second partial product`,
+                narration: {
+                  en: `Next multiply ${a} by ${bOnes} to get ${p2}.`,
+                  hi: `अब ${a} को ${bOnes} से गुणा करें: ${p2}।`,
+                  brx: `दा ${a} खौ ${bOnes} जों सानजाब = ${p2}।`
+                }[lang]
+              },
+              {
+                formula: `${a} × ${b} = ${ans}`,
+                subFormula: `${p1} + ${p2} = ${ans}`,
+                isFinal: true,
+                narration: {
+                  en: `Add ${p1} plus ${p2} to get ${ans}!`,
+                  hi: `${p1} और ${p2} को जोड़ें, सही उत्तर ${ans} है!`,
+                  brx: `${p1} आरो ${p2} खौ दाजाबदेर, थार फिननाया ${ans}!`
+                }[lang]
+              }
+            ]
+          };
+        }
+
+        return {
+          question: `${a} × ${b}`,
+          category: 'Multiplication',
+          verifiedAnswer: String(ans),
+          steps: [
+            { formula: `${a} × ${b}`, subFormula: `Multiply operands`, boxHighlight: true, narration: `Multiply ${a} by ${b}.` },
+            { formula: `${a} × ${b} = ${ans}`, subFormula: `Verified Answer`, isFinal: true, narration: `The answer is ${ans}.` }
+          ]
+        };
+      }
+
+      // CASE 4: Division (e.g., 456 ÷ 12)
+      const divMatch = norm.match(/^(\d+(?:\.\d+)?)\s*÷\s*(\d+(?:\.\d+)?)$/);
+      if (divMatch) {
+        const dividend = parseFloat(divMatch[1]);
+        const divisor = parseFloat(divMatch[2]);
+        if (divisor === 0) throw new Error("Division by zero is undefined.");
+        const ans = Number((dividend / divisor).toPrecision(10));
+
+        if (Number.isInteger(dividend) && Number.isInteger(divisor) && dividend % divisor === 0 && dividend >= 100) {
+          const tensQuot = Math.floor(ans / 10) * 10;
+          const onesQuot = ans - tensQuot;
+          const chunk1 = tensQuot * divisor;
+          const rem1 = dividend - chunk1;
+          return {
+            question: `${dividend} ÷ ${divisor}`,
+            category: lang === 'hi' ? 'आसान भाग ट्रिक' : lang === 'brx' ? 'गोरलै राननाय आदब' : 'Smart Chunking Division',
+            verifiedAnswer: String(ans),
+            steps: [
+              {
+                formula: `${dividend} ÷ ${divisor}`,
+                subFormula: `Break ${dividend} into easy multiples of ${divisor}`,
+                boxHighlight: true,
+                narration: {
+                  en: `Let's divide ${dividend} by ${divisor} using smart number splitting.`,
+                  hi: `आइए ${dividend} को ${divisor} से आसान भागों में तोड़कर भाग दें।`,
+                  brx: `फै ${dividend} खौ ${divisor} जों गोरलै बाहागोआव बोखावना राननि।`
+                }[lang]
+              },
+              {
+                formula: `${chunk1} ÷ ${divisor} = ${tensQuot}`,
+                subFormula: `Remaining: ${dividend} − ${chunk1} = ${rem1}`,
+                visualType: "arrow_down",
+                boxHighlight: true,
+                narration: {
+                  en: `${divisor} times ${tensQuot} is ${chunk1}, leaving ${rem1} remaining.`,
+                  hi: `${divisor} × ${tensQuot} = ${chunk1}, शेष बचता है ${rem1}।`,
+                  brx: `${divisor} × ${tensQuot} = ${chunk1}, आद्रा थायो ${rem1}।`
+                }[lang]
+              },
+              {
+                formula: `${rem1} ÷ ${divisor} = ${onesQuot}`,
+                subFormula: `Remainder becomes 0`,
+                narration: {
+                  en: `Now divide the remaining ${rem1} by ${divisor} to get ${onesQuot}.`,
+                  hi: `अब बचे हुए ${rem1} को ${divisor} से भाग दें: ${onesQuot}।`,
+                  brx: `दा आद्रा थानाय ${rem1} खौ ${divisor} जों रान = ${onesQuot}।`
+                }[lang]
+              },
+              {
+                formula: `${dividend} ÷ ${divisor} = ${ans}`,
+                subFormula: `${tensQuot} + ${onesQuot} = ${ans}`,
+                isFinal: true,
+                narration: {
+                  en: `Add ${tensQuot} plus ${onesQuot}. The exact quotient is ${ans}!`,
+                  hi: `${tensQuot} और ${onesQuot} जोड़ें। सही भागफल ${ans} है!`,
+                  brx: `${tensQuot} आरो ${onesQuot} दाजाबदेर। थार फिननाया ${ans}!`
+                }[lang]
+              }
+            ]
+          };
+        }
+
+        return {
+          question: `${dividend} ÷ ${divisor}`,
+          category: 'Division Solution',
+          verifiedAnswer: String(ans),
+          steps: [
+            { formula: `${dividend} ÷ ${divisor}`, subFormula: `Divide ${dividend} by ${divisor}`, boxHighlight: true, narration: `Divide ${dividend} by ${divisor}.` },
+            { formula: `${dividend} ÷ ${divisor} = ${ans}`, subFormula: `Verified Quotient`, isFinal: true, narration: `The verified answer is ${ans}.` }
+          ]
+        };
+      }
+
+      // CASE 5: Linear Algebra Equation (e.g., 2x + 7 = 19, 5x - 3 = 22, 3x = 27)
+      const algMatch = q.replace(/\s+/g, "").match(/^([+-]?\d*)x([+-]\d+)?=([+-]?\d+)$/i);
+      if (algMatch) {
+        const aStr = algMatch[1];
+        const a = aStr === "" || aStr === "+" ? 1 : aStr === "-" ? -1 : parseInt(aStr, 10);
+        const b = algMatch[2] ? parseInt(algMatch[2], 10) : 0;
+        const c = parseInt(algMatch[3], 10);
+        if (a === 0) throw new Error("Coefficient of x cannot be zero.");
+        const rhs1 = c - b;
+        const xVal = Number((rhs1 / a).toPrecision(8));
+        const steps = [
+          {
+            formula: q,
+            subFormula: `Goal: Isolate variable x`,
+            boxHighlight: true,
+            narration: {
+              en: `Solve for x in the equation ${q}.`,
+              hi: `समीकरण ${q} में x का मान ज्ञात करें।`,
+              brx: `समानथाइ ${q} आव x नि मान दिहुन।`
+            }[lang]
+          }
+        ];
+        if (b !== 0) {
+          const opSign = b > 0 ? "−" : "+";
+          steps.push({
+            formula: `${a === 1 ? "" : a}x = ${c} ${opSign} ${Math.abs(b)}`,
+            subFormula: `Move ${b > 0 ? '+' + b : b} to right side (flip sign)`,
+            visualType: "arrow_down",
+            boxHighlight: true,
+            narration: {
+              en: `Move ${b} to the other side and flip its sign: ${c} ${opSign} ${Math.abs(b)} = ${rhs1}.`,
+              hi: `${b} को दाईं ओर ले जाएं और चिह्न बदलें: ${c} ${opSign} ${Math.abs(b)} = ${rhs1}।`,
+              brx: `${b} खौ आगदा फार्से लाङोब्ला सिन सोलायो: ${c} ${opSign} ${Math.abs(b)} = ${rhs1}।`
+            }[lang]
+          });
+          steps.push({
+            formula: `${a === 1 ? "" : a}x = ${rhs1}`,
+            subFormula: `Simplified equation`,
+            narration: {
+              en: `So ${a}x equals ${rhs1}.`,
+              hi: `अब ${a}x = ${rhs1} प्राप्त होता है।`,
+              brx: `बेखायनो ${a}x = ${rhs1} मोनो।`
+            }[lang]
+          });
+        }
+        if (a !== 1) {
+          steps.push({
+            formula: `x = ${rhs1} ÷ ${a}`,
+            subFormula: `Divide both sides by ${a}`,
+            visualType: "arrow_down",
+            narration: {
+              en: `Divide both sides by ${a}.`,
+              hi: `दोनों पक्षों को ${a} से भाग दें।`,
+              brx: `मोननैबो फारसेखौ ${a} जों रान।`
+            }[lang]
+          });
+        }
+        steps.push({
+          formula: `x = ${xVal}`,
+          subFormula: `Check: ${a}(${xVal}) ${b >= 0 ? '+ ' + b : '- ' + Math.abs(b)} = ${c} ✓`,
+          isFinal: true,
+          narration: {
+            en: `Therefore, x equals ${xVal}! Verified by substitution.`,
+            hi: `अतः x का सही मान ${xVal} है!`,
+            brx: `बेखायनो x नि थार माना जाबाय ${xVal}!`
+          }[lang]
+        });
+
+        return {
+          question: q,
+          category: lang === 'hi' ? 'बीजगणित समीकरण (Algebra)' : lang === 'brx' ? 'सानखान्थि समानथाइ (Algebra)' : 'Algebra Step-by-Step',
+          verifiedAnswer: `x = ${xVal}`,
+          steps
+        };
+      }
+
+      // CASE 6: Fractions Addition / Subtraction (e.g., 3/4 + 2/5)
+      const fracMatch = q.replace(/\s+/g, "").match(/^(\d+)\/(\d+)([+-])(\d+)\/(\d+)$/);
+      if (fracMatch) {
+        const n1 = parseInt(fracMatch[1], 10);
+        const d1 = parseInt(fracMatch[2], 10);
+        const op = fracMatch[3];
+        const n2 = parseInt(fracMatch[4], 10);
+        const d2 = parseInt(fracMatch[5], 10);
+        if (d1 === 0 || d2 === 0) throw new Error("Fraction denominator cannot be zero.");
+
+        const cross1 = n1 * d2;
+        const cross2 = n2 * d1;
+        const commonDen = d1 * d2;
+        const rawNum = op === "+" ? cross1 + cross2 : cross1 - cross2;
+        const g = gcd(rawNum, commonDen);
+        const simpNum = rawNum / g;
+        const simpDen = commonDen / g;
+        const finalFrac = simpDen === 1 ? `${simpNum}` : `${simpNum}/${simpDen}`;
+
+        return {
+          question: `${n1}/${d1} ${op} ${n2}/${d2}`,
+          category: lang === 'hi' ? 'भिन्न ट्रिक (Butterfly Trick)' : lang === 'brx' ? 'बाहागो आदब (Fraction Trick)' : 'Butterfly Fraction Trick',
+          verifiedAnswer: finalFrac,
+          steps: [
+            {
+              formula: `${n1}/${d1}  ${op}  ${n2}/${d2}`,
+              subFormula: `Use Butterfly Cross-Multiplication`,
+              boxHighlight: true,
+              narration: {
+                en: `Solve ${n1}/${d1} ${op === '+' ? 'plus' : 'minus'} ${n2}/${d2} using the butterfly trick!`,
+                hi: `बटरफ्लाई ट्रिक से ${n1}/${d1} ${op} ${n2}/${d2} हल करें!`,
+                brx: `बटरफ्लाइ आदबजों ${n1}/${d1} ${op} ${n2}/${d2} खौ सुजु! `
+              }[lang]
+            },
+            {
+              formula: `(${n1} × ${d2}) ${op} (${n2} × ${d1}) = ${cross1} ${op} ${cross2}`,
+              subFormula: `Cross-multiply diagonals = ${rawNum}`,
+              visualType: "arrow_down",
+              boxHighlight: true,
+              narration: {
+                en: `Cross multiply: ${n1} times ${d2} is ${cross1}, and ${n2} times ${d1} is ${cross2}.`,
+                hi: `तिरछा गुणा करें: ${n1} × ${d2} = ${cross1} और ${n2} × ${d1} = ${cross2}।`,
+                brx: `खोना-खोनि सानजाब: ${n1} × ${d2} = ${cross1} आरो ${n2} × ${d1} = ${cross2}।`
+              }[lang]
+            },
+            {
+              formula: `Denominator: ${d1} × ${d2} = ${commonDen}`,
+              subFormula: `Fraction = ${rawNum}/${commonDen}`,
+              narration: {
+                en: `Multiply the bottom numbers ${d1} and ${d2} to get ${commonDen}.`,
+                hi: `नीचे के हरों को गुणा करें: ${d1} × ${d2} = ${commonDen}।`,
+                brx: `गाहायनि अनजिमाफोरखौ सानजाब: ${d1} × ${d2} = ${commonDen}।`
+              }[lang]
+            },
+            {
+              formula: `${n1}/${d1} ${op} ${n2}/${d2} = ${finalFrac}`,
+              subFormula: g > 1 ? `Simplified by ÷${g}` : `Lowest Form Verified`,
+              isFinal: true,
+              narration: {
+                en: `The final simplified fraction is ${finalFrac}!`,
+                hi: `सही उत्तर ${finalFrac} है!`,
+                brx: `थार फिननाया जाबाय ${finalFrac}!`
+              }[lang]
+            }
+          ]
+        };
+      }
+
+      // CASE 7: Geometry (Circle r = 7, Triangle b = 10 h = 6, Pythagoras a = 3 b = 4)
+      const circleMatch = q.match(/circle.*r\s*=?\s*(\d+(?:\.\d+)?)/i);
+      if (circleMatch) {
+        const r = parseFloat(circleMatch[1]);
+        const areaExact = r % 7 === 0 ? (22 / 7) * r * r : Number((Math.PI * r * r).toFixed(2));
+        const piStr = r % 7 === 0 ? "22/7" : "3.1416";
+        return {
+          question: `Area of Circle (r = ${r})`,
+          category: lang === 'hi' ? 'ज्यामिति (Geometry)' : lang === 'brx' ? 'भुमसुं (Geometry)' : 'Geometry Lesson',
+          verifiedAnswer: `${areaExact} sq units`,
+          geometry: { type: "circle", r },
+          steps: [
+            {
+              formula: `Area = π × r²`,
+              subFormula: `Given Radius r = ${r}`,
+              geometry: { type: "circle", r },
+              boxHighlight: true,
+              narration: {
+                en: `The area of a circle equals pi times radius squared. Here radius r is ${r}.`,
+                hi: `वृत्त का क्षेत्रफल = π × r² होता है। यहाँ त्रिज्या r = ${r} है।`,
+                brx: `बेंखननि दब्लाइथिया जाबाय π × r²। बेयाव सखाव r = ${r}।`
+              }[lang]
+            },
+            {
+              formula: `Area = (${piStr}) × ${r}²`,
+              subFormula: `r² = ${r} × ${r} = ${r * r}`,
+              geometry: { type: "circle", r },
+              visualType: "arrow_down",
+              narration: {
+                en: `Substitute r = ${r}, so r squared is ${r * r}.`,
+                hi: `r = ${r} रखने पर r² = ${r * r} होता है।`,
+                brx: `r = ${r} फज'ब्ला r² = ${r * r} जायो।`
+              }[lang]
+            },
+            {
+              formula: `Area = ${areaExact}`,
+              subFormula: `Verified Area (${areaExact} sq. units)`,
+              geometry: { type: "circle", r },
+              isFinal: true,
+              narration: {
+                en: `Multiplying out gives the verified area of ${areaExact} square units!`,
+                hi: `हल करने पर वृत्त का सही क्षेत्रफल ${areaExact} वर्ग इकाई आता है!`,
+                brx: `सानना दिहुनब्ला थार दब्लाइथिया जायो ${areaExact}!`
+              }[lang]
+            }
+          ]
+        };
+      }
+
+      const pythMatch = q.match(/(?:pythagoras|triangle).*a\s*=?\s*(\d+(?:\.\d+)?).*b\s*=?\s*(\d+(?:\.\d+)?)/i);
+      if (pythMatch) {
+        const a = parseFloat(pythMatch[1]);
+        const b = parseFloat(pythMatch[2]);
+        const c = Number(Math.sqrt(a * a + b * b).toFixed(4));
+        return {
+          question: `Right Triangle (a=${a}, b=${b})`,
+          category: 'Pythagoras Theorem',
+          verifiedAnswer: `c = ${c}`,
+          geometry: { type: "triangle", a, b, c },
+          steps: [
+            {
+              formula: `c² = a² + b²`,
+              subFormula: `Pythagoras Theorem (a = ${a}, b = ${b})`,
+              geometry: { type: "triangle", a, b, c },
+              boxHighlight: true,
+              narration: {
+                en: `By Pythagoras theorem, hypotenuse squared c² equals a² plus b².`,
+                hi: `पाइथागोरस प्रमेय के अनुसार: c² = a² + b²।`,
+                brx: `पाइथागोरस बुंफोरथि बादिब्ला: c² = a² + b²।`
+              }[lang]
+            },
+            {
+              formula: `c² = ${a}² + ${b}² = ${a * a} + ${b * b} = ${a * a + b * b}`,
+              subFormula: `Take square root of ${a * a + b * b}`,
+              geometry: { type: "triangle", a, b, c },
+              visualType: "arrow_down",
+              narration: {
+                en: `${a} squared plus ${b} squared equals ${a * a + b * b}.`,
+                hi: `${a}² + ${b}² = ${a * a} + ${b * b} = ${a * a + b * b}।`,
+                brx: `${a}² + ${b}² = ${a * a + b * b}।`
+              }[lang]
+            },
+            {
+              formula: `c = √${a * a + b * b} = ${c}`,
+              subFormula: `Hypotenuse Verified ✓`,
+              geometry: { type: "triangle", a, b, c },
+              isFinal: true,
+              narration: {
+                en: `Taking the square root gives hypotenuse c = ${c}!`,
+                hi: `वर्गमूल लेने पर कर्ण c = ${c} प्राप्त होता है!`,
+                brx: `बर्ग रोदा दिहुनब्ला थार फिननाया c = ${c}!`
+              }[lang]
+            }
+          ]
+        };
+      }
+
+      // CASE 8: General Arithmetic Expression Evaluator (Safe parser for +, -, ×, ÷, parentheses)
+      const safeExpr = norm.replace(/×/g, "*").replace(/÷/g, "/").replace(/\^/g, "**");
+      if (/^[0-9+\-*/().\s]+$/.test(safeExpr)) {
+        let evaluated;
+        try {
+          evaluated = Function(`"use strict"; return (${safeExpr});`)();
+        } catch (e) {
+          throw new Error("Invalid mathematical expression syntax. Check brackets and operators.");
+        }
+        if (typeof evaluated !== "number" || !isFinite(evaluated)) {
+          throw new Error("Calculation resulted in an invalid or infinite number.");
+        }
+        const cleanAns = Number(evaluated.toPrecision(10));
+        return {
+          question: norm,
+          category: 'BODMAS Step-by-Step',
+          verifiedAnswer: String(cleanAns),
+          steps: [
+            {
+              formula: norm,
+              subFormula: `Apply BODMAS / Order of Operations`,
+              boxHighlight: true,
+              narration: {
+                en: `Let's evaluate ${norm} following BODMAS rules.`,
+                hi: `आइए BODMAS नियम से ${norm} को हल करें।`,
+                brx: `फै BODMAS नेमजों ${norm} खौ सुजुनि।`
+              }[lang]
+            },
+            {
+              formula: `${norm} = ${cleanAns}`,
+              subFormula: `Verified Calculation ✓`,
+              isFinal: true,
+              narration: {
+                en: `The verified final answer is ${cleanAns}!`,
+                hi: `सही उत्तर ${cleanAns} है!`,
+                brx: `थार फिननाया जाबाय ${cleanAns}!`
+              }[lang]
+            }
+          ]
+        };
+      }
+
+      throw new Error("Unsupported format. Try e.g. '18 × 17', '456 ÷ 12', '85²', '2x + 7 = 19', '3/4 + 2/5', or 'Circle r = 7'.");
+    }
+
+    // =========================================================================
+    // 3. OPTIONAL GEMINI AI ENHANCEMENT (DEEP EXPLANATION & BODO/HINDI TRANSLATION)
+    // =========================================================================
+    async function enhanceWithGeminiAI() {
+      const btn = document.getElementById("btnAiEnhance");
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<span class="animate-spin">⏳</span> <span>AI Thinking...</span>`;
+
+      const apiKey = ""; // Left blank intentionally; injected at runtime in Canvas environment if available
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const langName = APP_STATE.lang === "hi" ? "Hindi (Devanagari script)" : APP_STATE.lang === "brx" ? "Bodo (Devanagari script)" : "English";
+      const prompt = `Solve this maths question step by step for a short vertical educational video: "${APP_STATE.question}".
+Verified numerical answer is: "${APP_STATE.verifiedAnswer}".
+Provide 3 to 5 concise visual steps. For each step, provide:
+1) "formula": short mathematical equation/step (use × and ÷ symbols)
+2) "subFormula": short 3-6 word visual hint
+3) "narration": clear, simple spoken explanation in ${langName}.
+Return strictly JSON matching the schema.`;
+
+      const payload = {
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              category: { type: "STRING" },
+              verifiedAnswer: { type: "STRING" },
+              steps: {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  properties: {
+                    formula: { type: "STRING" },
+                    subFormula: { type: "STRING" },
+                    narration: { type: "STRING" }
+                  },
+                  required: ["formula", "subFormula", "narration"]
+                }
+              }
+            },
+            required: ["category", "verifiedAnswer", "steps"]
+          }
+        }
+      };
+
+      try {
+        let response = null;
+        for (let attempt = 0; attempt < 3; attempt++) {
+          response = await fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (response.ok) break;
+          await new Promise(r => setTimeout(r, 1000 * Math.pow(2, attempt)));
+        }
+
+        if (!response || !response.ok) {
+          throw new Error("AI endpoint unavailable offline or without runtime key — using built-in verified math engine!");
+        }
+
+        const data = await response.json();
+        const jsonText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!jsonText) throw new Error("Empty AI response.");
+        const parsed = JSON.parse(jsonText);
+
+        if (Array.isArray(parsed.steps) && parsed.steps.length > 0) {
+          APP_STATE.category = parsed.category || APP_STATE.category;
+          APP_STATE.steps = parsed.steps.map((s, idx) => ({
+            formula: s.formula,
+            subFormula: s.subFormula,
+            narration: s.narration,
+            boxHighlight: idx % 2 === 0,
+            visualType: idx > 0 && idx < parsed.steps.length - 1 ? "arrow_down" : undefined,
+            isFinal: idx === parsed.steps.length - 1
+          }));
+          renderStepsEditor();
+          resetPlayback(true);
+          showToast("AI Deep Solve & Translation applied!", "success");
+        }
+      } catch (err) {
+        showToast(err.message || "Using built-in deterministic solver.", "info");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+      }
+    }
+
+    // =========================================================================
+    // 4. TEMPLATES LIBRARY
+    // =========================================================================
+    const TEMPLATES = [
+      { id: "t1", cat: "multiplication", title: "Vedic Base 10 Trick", expr: "18 × 17", badge: "Viral Reel", desc: "Cross-addition diagonal arrows + surplus multiplication." },
+      { id: "t2", cat: "multiplication", title: "Fast ×25 Shortcut", expr: "125 × 25", badge: "Speed Math", desc: "Replace ×25 with ×100 ÷ 4 for instant mental math." },
+      { id: "t3", cat: "division", title: "Smart Chunk Division", expr: "456 ÷ 12", badge: "Division", desc: "Break big dividends into clean multiples of 12." },
+      { id: "t4", cat: "powers", title: "Square Ending in 5", expr: "85²", badge: "2-Sec Trick", desc: "Multiply tens digit by (tens + 1) and attach 25." },
+      { id: "t5", cat: "powers", title: "Cube Power Breakdown", expr: "12³", badge: "Cubes", desc: "Step-by-step square then cube multiplication." },
+      { id: "t6", cat: "algebra", title: "Linear Equation x", expr: "2x + 7 = 19", badge: "Algebra", desc: "Sign-flip transpose and variable isolation." },
+      { id: "t7", cat: "algebra", title: "Butterfly Fractions", expr: "3/4 + 2/5", badge: "Fractions", desc: "Cross-multiply diagonals and simplify lowest form." },
+      { id: "t8", cat: "geometry", title: "Area of a Circle", expr: "Circle r = 7", badge: "Geometry", desc: "Animated glowing circle diagram with radius label." },
+      { id: "t9", cat: "geometry", title: "Pythagoras Theorem", expr: "Triangle a = 3 b = 4", badge: "Geometry", desc: "Right-angled triangle diagram with a² + b² = c²." }
+    ];
+
+    function renderTemplates(filterCat = "all") {
+      const grid = document.getElementById("templatesGrid");
+      const filtered = filterCat === "all" ? TEMPLATES : TEMPLATES.filter(t => t.cat === filterCat);
+      grid.innerHTML = filtered.map(tpl => `
+        <button onclick="loadTemplate('${tpl.expr}')" class="text-left p-4 rounded-2xl bg-navy-950/85 hover:bg-navy-800 border border-white/10 hover:border-neon-cyan/50 transition group flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between w-full">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-neon-yellow/15 text-neon-yellow border border-neon-yellow/30">${tpl.badge}</span>
+            <span class="font-mono text-sm font-extrabold text-neon-cyan group-hover:translate-x-0.5 transition">${tpl.expr} →</span>
+          </div>
+          <div>
+            <div class="font-bold text-sm text-white">${tpl.title}</div>
+            <div class="text-xs text-slate-400 mt-0.5">${tpl.desc}</div>
+          </div>
+        </button>
+      `).join("");
+    }
+
+    function filterTemplates(cat) {
+      document.querySelectorAll(".tpl-cat-btn").forEach(btn => {
+        btn.className = "tpl-cat-btn px-3 py-1.5 rounded-xl bg-white/5 text-slate-300 text-xs font-bold";
+      });
+      event.target.className = "tpl-cat-btn px-3 py-1.5 rounded-xl bg-neon-cyan text-navy-950 text-xs font-extrabold";
+      renderTemplates(cat);
+    }
+
+    function loadTemplate(expr) {
+      document.getElementById("mathInput").value = expr;
+      triggerSolve(true);
+      switchTab("solve");
+    }
+
+    // =========================================================================
+    // 5. HTML5 CANVAS ANIMATION ENGINE (1080P VERTICAL 9:16 & LANDSCAPE 16:9)
+    // =========================================================================
+    const canvas = document.getElementById("videoCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function updateCanvasResolution(scaleMultiplier = 1) {
+      if (APP_STATE.aspectRatio === "9:16") {
+        canvas.width = Math.round(1080 * scaleMultiplier);
+        canvas.height = Math.round(1920 * scaleMultiplier);
+      } else {
+        canvas.width = Math.round(1920 * scaleMultiplier);
+        canvas.height = Math.round(1080 * scaleMultiplier);
+      }
+    }
+
+    function spawnSparkles(cx, cy, color) {
+      for (let i = 0; i < 24; i++) {
+        const angle = (Math.PI * 2 * i) / 24 + Math.random() * 0.3;
+        const speed = 120 + Math.random() * 260;
+        APP_STATE.particles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1.0,
+          size: 4 + Math.random() * 6,
+          color
+        });
+      }
+    }
+
+    function wrapTextLines(context, text, maxWidth) {
+      const words = String(text || "").split(" ");
+      const lines = [];
+      let current = "";
+      for (const word of words) {
+        const test = current ? `${current} ${word}` : word;
+        if (context.measureText(test).width > maxWidth && current) {
+          lines.push(current);
+          current = word;
+        } else {
+          current = test;
+        }
+      }
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    function drawRoundRect(context, x, y, w, h, r) {
+      context.beginPath();
+      context.moveTo(x + r, y);
+      context.arcTo(x + w, y, x + w, y + h, r);
+      context.arcTo(x + w, y + h, x, y + h, r);
+      context.arcTo(x, y + h, x, y, r);
+      context.arcTo(x, y, x + w, y, r);
+      context.closePath();
+    }
+
+    function drawAnimatedArrow(context, x1, y1, x2, y2, progress, color, curved = false) {
+      if (progress <= 0) return;
+      context.save();
+      context.strokeStyle = color;
+      context.fillStyle = color;
+      context.lineWidth = 7;
+      context.lineCap = "round";
+      context.shadowColor = color;
+      context.shadowBlur = 18;
+
+      const curX = x1 + (x2 - x1) * progress;
+      const curY = y1 + (y2 - y1) * progress;
+
+      context.beginPath();
+      context.moveTo(x1, y1);
+      if (curved) {
+        const cpX = Math.max(x1, x2) + 90;
+        const cpY = (y1 + y2) / 2;
+        context.quadraticCurveTo(
+          x1 + (cpX - x1) * progress,
+          y1 + (cpY - y1) * progress,
+          curX,
+          curY
+        );
+      } else {
+        context.lineTo(curX, curY);
+      }
+      context.stroke();
+
+      if (progress > 0.75) {
+        const angle = Math.atan2(y2 - y1, x2 - x1);
+        const headLen = 22;
+        context.beginPath();
+        context.moveTo(curX, curY);
+        context.lineTo(curX - headLen * Math.cos(angle - Math.PI / 6), curY - headLen * Math.sin(angle - Math.PI / 6));
+        context.lineTo(curX - headLen * Math.cos(angle + Math.PI / 6), curY - headLen * Math.sin(angle + Math.PI / 6));
+        context.closePath();
+        context.fill();
+      }
+      context.restore();
+    }
+
+    function drawGeometryDiagram(context, geom, cx, cy, scale, progress, accentColor, highlightColor) {
+      if (!geom) return;
+      context.save();
+      context.globalAlpha = Math.min(1, progress * 1.5);
+      if (geom.type === "circle") {
+        const radius = 125 * scale;
+        // Glowing circle
+        context.strokeStyle = accentColor;
+        context.lineWidth = 8;
+        context.shadowColor = accentColor;
+        context.shadowBlur = 24;
+        context.beginPath();
+        context.arc(cx, cy, radius, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, progress * 1.3));
+        context.stroke();
+
+        // Fill subtle
+        context.fillStyle = "rgba(0, 245, 212, 0.10)";
+        context.fill();
+
+        // Radius line
+        context.strokeStyle = highlightColor;
+        context.shadowColor = highlightColor;
+        context.lineWidth = 6;
+        context.beginPath();
+        context.moveTo(cx, cy);
+        context.lineTo(cx + radius * Math.min(1, progress * 1.5), cy);
+        context.stroke();
+
+        // Center dot
+        context.fillStyle = "#FFFFFF";
+        context.beginPath();
+        context.arc(cx, cy, 9, 0, Math.PI * 2);
+        context.fill();
+
+        // Radius label
+        context.font = `800 ${Math.round(36 * scale)}px "JetBrains Mono", monospace`;
+        context.fillStyle = highlightColor;
+        context.textAlign = "center";
+        context.fillText(`r = ${geom.r}`, cx + radius * 0.5, cy - 18);
+      } else if (geom.type === "triangle") {
+        const w = 240 * scale;
+        const h = 190 * scale;
+        const x0 = cx - w / 2;
+        const y0 = cy + h / 2;
+
+        context.strokeStyle = accentColor;
+        context.lineWidth = 8;
+        context.shadowColor = accentColor;
+        context.shadowBlur = 20;
+        context.beginPath();
+        context.moveTo(x0, y0);
+        context.lineTo(x0 + w, y0);
+        context.lineTo(x0, y0 - h);
+        context.closePath();
+        context.stroke();
+        context.fillStyle = "rgba(0, 245, 212, 0.08)";
+        context.fill();
+
+        // Right angle marker
+        context.strokeStyle = highlightColor;
+        context.lineWidth = 4;
+        context.strokeRect(x0, y0 - 28, 28, 28);
+
+        context.font = `800 ${Math.round(32 * scale)}px "JetBrains Mono", monospace`;
+        context.fillStyle = "#FFFFFF";
+        context.textAlign = "right";
+        context.fillText(`a=${geom.a}`, x0 - 16, cy);
+        context.textAlign = "center";
+        context.fillText(`b=${geom.b}`, cx, y0 + 42);
+        context.fillStyle = highlightColor;
+        context.textAlign = "left";
+        context.fillText(`c=?`, cx + 22, cy - 16);
+      }
+      context.restore();
+    }
+
+    function renderVideoFrame(dt = 0) {
+      const W = canvas.width;
+      const H = canvas.height;
+      const isPortrait = H > W;
+      const { bg, primary, accent, highlight } = APP_STATE.colors;
+
+      // 1. Background Fill & Subtle Futuristic Math Grid
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      const grad = ctx.createRadialGradient(W * 0.5, H * 0.35, 60, W * 0.5, H * 0.5, Math.max(W, H) * 0.8);
+      grad.addColorStop(0, "rgba(0, 245, 212, 0.11)");
+      grad.addColorStop(0.55, "rgba(11, 19, 43, 0.35)");
+      grad.addColorStop(1, "rgba(4, 8, 20, 0.85)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Grid lines
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.04)";
+      ctx.lineWidth = 2;
+      const gridSize = 72;
+      for (let gx = 0; gx < W; gx += gridSize) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+      }
+      for (let gy = 0; gy < H; gy += gridSize) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+      }
+
+      // Outer glowing frame border
+      ctx.save();
+      ctx.strokeStyle = "rgba(0, 245, 212, 0.25)";
+      ctx.lineWidth = 6;
+      drawRoundRect(ctx, 24, 24, W - 48, H - 48, 42);
+      ctx.stroke();
+      ctx.restore();
+
+      // 2. Top Branding Header (Channel Logo + Name + Category Pill)
+      const headerY = isPortrait ? 90 : 68;
+      ctx.save();
+      const logoRadius = isPortrait ? 38 : 32;
+      const logoX = isPortrait ? 95 : 85;
+
+      // Logo Circle
+      ctx.beginPath();
+      ctx.arc(logoX, headerY, logoRadius, 0, Math.PI * 2);
+      ctx.fillStyle = "#0B132B";
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = highlight;
+      ctx.shadowColor = highlight;
+      ctx.shadowBlur = 15;
+      ctx.stroke();
+
+      if (APP_STATE.logoImage) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(logoX, headerY, logoRadius - 3, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.drawImage(APP_STATE.logoImage, logoX - logoRadius, headerY - logoRadius, logoRadius * 2, logoRadius * 2);
+        ctx.restore();
+      } else {
+        ctx.fillStyle = highlight;
+        ctx.font = `900 ${isPortrait ? 30 : 25}px "JetBrains Mono", monospace`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("HB", logoX, headerY + 2);
+      }
+
+      // Channel Name
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = `800 ${isPortrait ? 34 : 28}px "Inter", sans-serif`;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(APP_STATE.channelName || "HB Maths Tricks", logoX + logoRadius + 20, headerY);
+
+      // Category Badge on Right
+      const badgeText = APP_STATE.category.toUpperCase();
+      ctx.font = `800 ${isPortrait ? 22 : 20}px "Inter", sans-serif`;
+      const badgeW = ctx.measureText(badgeText).width + 36;
+      const badgeX = W - 64 - badgeW;
+      drawRoundRect(ctx, badgeX, headerY - 24, badgeW, 48, 24);
+      ctx.fillStyle = "rgba(0, 245, 212, 0.16)";
+      ctx.fill();
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+      ctx.fillStyle = accent;
+      ctx.textAlign = "center";
+      ctx.fillText(badgeText, badgeX + badgeW / 2, headerY + 1);
+      ctx.restore();
+
+      // 3. Question Banner Card
+      const qBoxY = isPortrait ? 185 : 130;
+      const qBoxH = isPortrait ? 175 : 120;
+      const qBoxW = W - 120;
+      ctx.save();
+      drawRoundRect(ctx, 60, qBoxY, qBoxW, qBoxH, 32);
+      ctx.fillStyle = "rgba(15, 26, 58, 0.85)";
+      ctx.fill();
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 4;
+      ctx.shadowColor = accent;
+      ctx.shadowBlur = 22;
+      ctx.stroke();
+
+      // Question Label
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = accent;
+      ctx.font = `800 ${isPortrait ? 24 : 20}px "Inter", sans-serif`;
+      ctx.textAlign = "center";
+      ctx.fillText("SOLVE THIS:", W / 2, qBoxY + (isPortrait ? 42 : 30));
+
+      // Main Question Formula
+      ctx.fillStyle = primary;
+      ctx.shadowColor = primary;
+      ctx.shadowBlur = 16;
+      let qFontSize = isPortrait ? 74 : 58;
+      ctx.font = `800 ${qFontSize}px "JetBrains Mono", "Noto Sans Devanagari", monospace`;
+      while (ctx.measureText(APP_STATE.question).width > qBoxW - 60 && qFontSize > 34) {
+        qFontSize -= 4;
+        ctx.font = `800 ${qFontSize}px "JetBrains Mono", "Noto Sans Devanagari", monospace`;
+      }
+      ctx.fillText(APP_STATE.question, W / 2, qBoxY + (isPortrait ? 115 : 80));
+      ctx.restore();
+
+      // 4. Determine Current Step & Local Step Progress
+      const steps = APP_STATE.steps;
+      const stepDur = APP_STATE.stepDuration;
+      const totalDur = Math.max(stepDur, steps.length * stepDur);
+      const activeIdx = Math.min(steps.length - 1, Math.floor(APP_STATE.currentTime / stepDur));
+      const stepElapsed = APP_STATE.currentTime - activeIdx * stepDur;
+      const stepProgress = Math.min(1, Math.max(0, stepElapsed / (stepDur * 0.65)));
+
+      // Trigger celebratory sparkles once when final step appears
+      if (steps[activeIdx]?.isFinal && stepProgress > 0.25 && stepProgress < 0.35 && APP_STATE.isPlaying && APP_STATE.particles.length < 5) {
+        spawnSparkles(W / 2, isPortrait ? H * 0.62 : H * 0.62, highlight);
+      }
+
+      // 5. Render Visible Steps Stack (or Geometry Split View)
+      const contentTop = qBoxY + qBoxH + (isPortrait ? 48 : 30);
+      const captionBoxH = isPortrait ? 245 : 165;
+      const contentBottom = H - captionBoxH - (isPortrait ? 55 : 35);
+      const availH = contentBottom - contentTop;
+
+      const hasGeometry = Boolean(steps[activeIdx]?.geometry);
+      const stepsAreaX = hasGeometry && !isPortrait ? 70 : 70;
+      const stepsAreaW = hasGeometry && !isPortrait ? W * 0.56 : W - 140;
+
+      if (hasGeometry) {
+        const geomCx = isPortrait ? W / 2 : W * 0.78;
+        const geomCy = isPortrait ? contentTop + 150 : (contentTop + contentBottom) / 2;
+        const geomScale = isPortrait ? 0.95 : 1.05;
+        drawGeometryDiagram(ctx, steps[activeIdx].geometry, geomCx, geomCy, geomScale, stepProgress, accent, highlight);
+      }
+
+      const startOffsetY = hasGeometry && isPortrait ? 310 : 0;
+      const usableStepsH = availH - startOffsetY;
+      const visibleSteps = steps.slice(0, activeIdx + 1);
+      const slotH = Math.min(isPortrait ? 205 : 138, usableStepsH / Math.max(visibleSteps.length, 3));
+
+      visibleSteps.forEach((st, idx) => {
+        const isCurrent = idx === activeIdx;
+        const localAnim = isCurrent ? stepProgress : 1;
+        const scalePop = isCurrent ? 0.88 + 0.12 * (1 - Math.pow(1 - localAnim, 3)) : 1;
+        const alpha = isCurrent ? Math.min(1, localAnim * 1.8) : 0.92;
+
+        const cardW = stepsAreaW;
+        const cardH = slotH - 18;
+        const cardX = stepsAreaX;
+        const cardY = contentTop + startOffsetY + idx * slotH;
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(cardX + cardW / 2, cardY + cardH / 2);
+        ctx.scale(scalePop, scalePop);
+        ctx.translate(-(cardX + cardW / 2), -(cardY + cardH / 2));
+
+        // Card Box Styling
+        const isFinal = Boolean(st.isFinal);
+        const borderCol = isFinal ? highlight : (isCurrent || st.boxHighlight ? accent : "rgba(255,255,255,0.16)");
+        drawRoundRect(ctx, cardX, cardY, cardW, cardH, 26);
+        ctx.fillStyle = isFinal ? "rgba(255, 214, 10, 0.16)" : (isCurrent ? "rgba(0, 245, 212, 0.11)" : "rgba(11, 19, 43, 0.72)");
+        ctx.fill();
+
+        if (isFinal || isCurrent || st.boxHighlight) {
+          ctx.shadowColor = borderCol;
+          ctx.shadowBlur = isFinal ? 30 : 18;
+        }
+        ctx.lineWidth = isFinal ? 5 : 3;
+        ctx.strokeStyle = borderCol;
+        ctx.stroke();
+
+        // Step Number Pill
+        ctx.shadowBlur = 0;
+        const pillText = isFinal ? I18N[APP_STATE.lang].finalLabel : `${I18N[APP_STATE.lang].stepLabel} ${idx + 1}`;
+        ctx.font = `800 ${isPortrait ? 20 : 17}px "Inter", "Noto Sans Devanagari", sans-serif`;
+        const pillW = ctx.measureText(pillText).width + 26;
+        drawRoundRect(ctx, cardX + 22, cardY + 14, pillW, 32, 16);
+        ctx.fillStyle = isFinal ? highlight : accent;
+        ctx.fill();
+        ctx.fillStyle = "#060B19";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(pillText, cardX + 22 + pillW / 2, cardY + 30);
+
+        // Main Animated Equation / Numbers appearing character by character
+        const charsToShow = isCurrent ? Math.max(1, Math.ceil(st.formula.length * Math.min(1, localAnim * 1.35))) : st.formula.length;
+        const shownFormula = st.formula.slice(0, charsToShow);
+
+        const mainTextColor = isFinal ? highlight : primary;
+        ctx.fillStyle = mainTextColor;
+        ctx.shadowColor = mainTextColor;
+        ctx.shadowBlur = isFinal ? 24 : 12;
+
+        let fSize = isFinal ? (isPortrait ? 60 : 48) : (isPortrait ? 48 : 38);
+        ctx.font = `800 ${fSize}px "JetBrains Mono", "Noto Sans Devanagari", monospace`;
+        while (ctx.measureText(st.formula).width > cardW - 60 && fSize > 24) {
+          fSize -= 3;
+          ctx.font = `800 ${fSize}px "JetBrains Mono", "Noto Sans Devanagari", monospace`;
+        }
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(shownFormula, cardX + cardW / 2, cardY + cardH * 0.56);
+
+        // Sub-formula hint
+        if (st.subFormula) {
+          ctx.shadowBlur = 0;
+          ctx.fillStyle = isFinal ? "#FEF08A" : "#94A3B8";
+          ctx.font = `600 ${isPortrait ? 24 : 19}px "Inter", "Noto Sans Devanagari", sans-serif`;
+          ctx.fillText(st.subFormula, cardX + cardW / 2, cardY + cardH - 22);
+        }
+
+        // Animated connecting arrow between previous step and current step
+        if (idx > 0 && (st.visualType === "arrow_down" || st.visualType === "cross_arrow")) {
+          const prevY = contentTop + startOffsetY + (idx - 1) * slotH + cardH;
+          if (st.visualType === "cross_arrow") {
+            drawAnimatedArrow(ctx, cardX + cardW - 45, prevY - 55, cardX + cardW - 45, cardY + 35, localAnim, highlight, true);
+          } else {
+            drawAnimatedArrow(ctx, cardX + cardW / 2, prevY - 6, cardX + cardW / 2, cardY + 6, localAnim, accent, false);
+          }
+        }
+
+        ctx.restore();
+      });
+
+      // 6. Sparkle Particles for Final Answer
+      for (let i = APP_STATE.particles.length - 1; i >= 0; i--) {
+        const p = APP_STATE.particles[i];
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.vy += 260 * dt; // gravity
+        p.life -= dt * 0.9;
+        if (p.life <= 0) {
+          APP_STATE.particles.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = p.life;
+        ctx.fillStyle = p.color;
+        ctx.shadowColor = p.color;
+        ctx.shadowBlur = 14;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 7. Bottom Subtitle / Voice Narration Caption Card
+      const activeStep = steps[activeIdx];
+      if (activeStep) {
+        const capX = 60;
+        const capW = W - 120;
+        const capY = H - captionBoxH - (isPortrait ? 38 : 26);
+
+        ctx.save();
+        drawRoundRect(ctx, capX, capY, capW, captionBoxH, 30);
+        ctx.fillStyle = "rgba(6, 11, 25, 0.92)";
+        ctx.fill();
+        ctx.strokeStyle = activeStep.isFinal ? highlight : "rgba(255,255,255,0.2)";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        // Speaker icon indicator
+        ctx.fillStyle = accent;
+        ctx.font = `700 ${isPortrait ? 22 : 18}px "Inter", sans-serif`;
+        ctx.textAlign = "left";
+        ctx.fillText(APP_STATE.ttsEnabled ? "🔊 EXPLANATION" : "📝 EXPLANATION", capX + 32, capY + 38);
+
+        // Wrapped narration caption text
+        ctx.fillStyle = "#F8FAFC";
+        const capFontSize = isPortrait ? 34 : 27;
+        ctx.font = `700 ${capFontSize}px "Inter", "Noto Sans Devanagari", sans-serif`;
+        ctx.textAlign = "center";
+        const lines = wrapTextLines(ctx, activeStep.narration, capW - 70);
+        const lineHeight = capFontSize * 1.32;
+        const startTextY = capY + (captionBoxH / 2) + 12 - ((lines.length - 1) * lineHeight) / 2;
+        lines.slice(0, 3).forEach((line, lIdx) => {
+          ctx.fillText(line, W / 2, startTextY + lIdx * lineHeight);
+        });
+        ctx.restore();
+      }
+    }
+
+    // =========================================================================
+    // 6. SYNCHRONIZED TEXT-TO-SPEECH (WEB SPEECH API)
+    // =========================================================================
+    let availableVoices = [];
+
+    function populateVoices() {
+      if (!("speechSynthesis" in window)) return;
+      availableVoices = window.speechSynthesis.getVoices();
+      const select = document.getElementById("systemVoiceSelect");
+      if (!availableVoices.length) {
+        select.innerHTML = `<option value="">Default System Voice</option>`;
+        return;
+      }
+      select.innerHTML = `<option value="">Auto Match Language & Gender</option>` +
+        availableVoices.map(v => `<option value="${v.voiceURI}">${v.name} (${v.lang})</option>`).join("");
+    }
+
+    if ("speechSynthesis" in window) {
+      populateVoices();
+      window.speechSynthesis.onvoiceschanged = populateVoices;
+    }
+
+    function pickBestVoice() {
+      if (!availableVoices.length) return null;
+      if (APP_STATE.selectedVoiceURI) {
+        const exact = availableVoices.find(v => v.voiceURI === APP_STATE.selectedVoiceURI);
+        if (exact) return exact;
+      }
+      // Match language code
+      const langPrefixes = APP_STATE.lang === "en" ? ["en-IN", "en-US", "en-GB", "en"] : ["hi-IN", "hi", "en-IN"];
+      let pool = [];
+      for (const pref of langPrefixes) {
+        const matches = availableVoices.filter(v => v.lang.toLowerCase().startsWith(pref.toLowerCase()));
+        if (matches.length) { pool = matches; break; }
+      }
+      if (!pool.length) pool = availableVoices;
+
+      // Filter by gender keywords if requested
+      if (APP_STATE.voiceGender === "female") {
+        const fem = pool.find(v => /female|woman|zira|samantha|heera|kalpana|google हिन्दी|swara|lekha|veena/i.test(v.name));
+        if (fem) return fem;
+      } else if (APP_STATE.voiceGender === "male") {
+        const mal = pool.find(v => /male|man|david|mark|ravi|hemant|prabhat|daniel|alex/i.test(v.name));
+        if (mal) return mal;
+      }
+      return pool[0];
+    }
+
+    function speakText(text) {
+      if (!APP_STATE.ttsEnabled || !text || !("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        const voice = pickBestVoice();
+        if (voice) utter.voice = voice;
+        utter.lang = APP_STATE.lang === "en" ? "en-IN" : "hi-IN";
+        utter.rate = APP_STATE.ttsRate;
+        // Subtle pitch shift if user selected male/female on single-voice Android devices
+        utter.pitch = APP_STATE.voiceGender === "male" ? 0.88 : APP_STATE.voiceGender === "female" ? 1.12 : 1.0;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        // Ignore TTS interruption errors
+      }
+    }
+
+    // =========================================================================
+    // 7. PLAYBACK LOOP & TIMELINE CONTROLS
+    // =========================================================================
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      const d = Math.floor((sec % 1) * 10);
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}.${d}`;
+    }
+
+    function updateTimelineUI() {
+      const totalDur = Math.max(APP_STATE.stepDuration, APP_STATE.steps.length * APP_STATE.stepDuration);
+      const curIdx = Math.min(APP_STATE.steps.length - 1, Math.floor(APP_STATE.currentTime / APP_STATE.stepDuration));
+      document.getElementById("timeCurrentLabel").textContent = formatTime(APP_STATE.currentTime);
+      document.getElementById("timeTotalLabel").textContent = formatTime(totalDur);
+      document.getElementById("stepIndicatorLabel").textContent = `Step ${curIdx + 1} / ${APP_STATE.steps.length}`;
+      document.getElementById("timelineScrubber").value = Math.round((APP_STATE.currentTime / totalDur) * 1000);
+    }
+
+    function setPlayingState(playing) {
+      APP_STATE.isPlaying = playing;
+      document.getElementById("iconPlay").classList.toggle("hidden", playing);
+      document.getElementById("iconPause").classList.toggle("hidden", !playing);
+      document.getElementById("playPauseLabel").textContent = playing ? "Pause Video" : "Play Video";
+      if (!playing && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function resetPlayback(autoPlay = false) {
+      APP_STATE.currentTime = 0;
+      APP_STATE.lastSpokenStepIndex = -1;
+      APP_STATE.particles = [];
+      updateTimelineUI();
+      renderVideoFrame(0);
+      setPlayingState(autoPlay);
+    }
+
+    function animationLoop(timestamp) {
+      if (!APP_STATE.lastFrameTimestamp) APP_STATE.lastFrameTimestamp = timestamp;
+      const rawDt = (timestamp - APP_STATE.lastFrameTimestamp) / 1000;
+      APP_STATE.lastFrameTimestamp = timestamp;
+      const dt = Math.min(0.1, rawDt);
+
+      if (APP_STATE.isPlaying) {
+        const totalDur = APP_STATE.steps.length * APP_STATE.stepDuration;
+        APP_STATE.currentTime += dt * APP_STATE.animSpeed;
+
+        const curIdx = Math.min(APP_STATE.steps.length - 1, Math.floor(APP_STATE.currentTime / APP_STATE.stepDuration));
+        if (curIdx !== APP_STATE.lastSpokenStepIndex && APP_STATE.steps[curIdx]) {
+          APP_STATE.lastSpokenStepIndex = curIdx;
+          speakText(APP_STATE.steps[curIdx].narration);
+        }
+
+        if (APP_STATE.currentTime >= totalDur) {
+          APP_STATE.currentTime = totalDur;
+          setPlayingState(false);
+        }
+        updateTimelineUI();
+      }
+
+      renderVideoFrame(dt);
+      requestAnimationFrame(animationLoop);
+    }
+
+    // =========================================================================
+    // 8. REAL VIDEO EXPORT (CANVAS.CAPTURESTREAM + MEDIARECORDER)
+    // =========================================================================
+    let bestMimeType = "video/webm";
+    let bestFileExt = "webm";
+
+    function detectSupportedVideoFormats() {
+      const candidates = [
+        { mime: "video/mp4;codecs=avc1.42E01E", ext: "mp4", label: "MP4 H.264 Ready" },
+        { mime: "video/mp4", ext: "mp4", label: "MP4 Native Ready" },
+        { mime: "video/webm;codecs=vp9", ext: "webm", label: "WebM VP9 HD" },
+        { mime: "video/webm;codecs=vp8", ext: "webm", label: "WebM VP8 HD" },
+        { mime: "video/webm", ext: "webm", label: "WebM Standard" }
+      ];
+      for (const c of candidates) {
+        if (window.MediaRecorder && MediaRecorder.isTypeSupported(c.mime)) {
+          bestMimeType = c.mime;
+          bestFileExt = c.ext;
+          document.getElementById("supportedCodecBadge").textContent = c.label;
+          return;
+        }
+      }
+      document.getElementById("supportedCodecBadge").textContent = "Canvas Stream";
+    }
+
+    async function exportRenderedVideo() {
+      if (!window.MediaRecorder || !canvas.captureStream) {
+        showToast("Your browser does not support MediaRecorder video export. Try Chrome on Android or Desktop.", "error");
+        return;
+      }
+
+      const btn = document.getElementById("btnStartExport");
+      const progBox = document.getElementById("exportProgressBox");
+      const progBar = document.getElementById("exportProgressBar");
+      const progText = document.getElementById("exportProgressText");
+      const pctText = document.getElementById("exportPercentText");
+      const recOverlay = document.getElementById("recordingOverlay");
+      const dlCard = document.getElementById("downloadResultCard");
+
+      btn.disabled = true;
+      dlCard.classList.add("hidden");
+      progBox.classList.remove("hidden");
+      recOverlay.classList.remove("hidden");
+
+      const resChoice = document.getElementById("exportResolutionSelect").value;
+      const fmtChoice = document.getElementById("exportFormatSelect").value;
+      const scaleMult = resChoice === "720" ? (720 / 1080) : 1.0;
+      updateCanvasResolution(scaleMult);
+
+      let chosenMime = bestMimeType;
+      let chosenExt = bestFileExt;
+      if (fmtChoice === "mp4" && MediaRecorder.isTypeSupported("video/mp4")) {
+        chosenMime = "video/mp4";
+        chosenExt = "mp4";
+      } else if (fmtChoice === "webm" && MediaRecorder.isTypeSupported("video/webm")) {
+        chosenMime = "video/webm";
+        chosenExt = "webm";
+      }
+
+      const stream = canvas.captureStream(30);
+      const chunks = [];
+      let recorder;
+      try {
+        recorder = new MediaRecorder(stream, {
+          mimeType: chosenMime,
+          videoBitsPerSecond: resChoice === "1080" ? 6000000 : 3000000
+        });
+      } catch (e) {
+        recorder = new MediaRecorder(stream);
+      }
+
+      recorder.ondataavailable = (e) => {
+        if (e.data && e.data.size > 0) chunks.push(e.data);
+      };
+
+      recorder.onstop = () => {
+        const blob = new Blob(chunks, { type: recorder.mimeType || chosenMime });
+        const url = URL.createObjectURL(blob);
+        const dlLink = document.getElementById("downloadVideoLink");
+        const safeName = APP_STATE.question.replace(/[^a-zA-Z0-9]/g, "_") || "maths_trick";
+        dlLink.href = url;
+        dlLink.download = `HB_${safeName}_${resChoice}p.${chosenExt}`;
+
+        const sizeMB = (blob.size / (1024 * 1024)).toFixed(2);
+        document.getElementById("downloadMetaText").textContent = `${canvas.width}×${canvas.height} • 30 FPS • ${sizeMB} MB (${chosenExt.toUpperCase()})`;
+        dlCard.classList.remove("hidden");
+        recOverlay.classList.add("hidden");
+        btn.disabled = false;
+        updateCanvasResolution(1.0);
+        showToast(`Video exported successfully (${sizeMB} MB)!`, "success");
+      };
+
+      // Reset to start and record full animation duration + 0.8s hold on final answer
+      resetPlayback(true);
+      recorder.start(200);
+
+      const totalRecordSec = (APP_STATE.steps.length * APP_STATE.stepDuration) / APP_STATE.animSpeed + 0.8;
+      const startTime = performance.now();
+
+      const progressTimer = setInterval(() => {
+        const elapsed = (performance.now() - startTime) / 1000;
+        const pct = Math.min(100, Math.round((elapsed / totalRecordSec) * 100));
+        progBar.style.width = `${pct}%`;
+        pctText.textContent = `${pct}%`;
+        progText.textContent = pct < 95 ? `Recording ${resChoice}p frames...` : "Finalizing video file...";
+
+        if (elapsed >= totalRecordSec) {
+          clearInterval(progressTimer);
+          setPlayingState(false);
+          if (recorder.state !== "inactive") recorder.stop();
+        }
+      }, 100);
+    }
+
+    // =========================================================================
+    // 9. UI BINDINGS, STEP EDITOR & LOCAL STORAGE PROJECT MANAGER
+    // =========================================================================
+    function renderStepsEditor() {
+      const container = document.getElementById("stepsListContainer");
+      container.innerHTML = APP_STATE.steps.map((st, idx) => `
+        <div class="p-3 rounded-2xl bg-navy-950/85 border ${st.isFinal ? 'border-neon-yellow/40' : 'border-white/10'} space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold ${st.isFinal ? 'text-neon-yellow' : 'text-neon-cyan'}">
+              ${st.isFinal ? '★ Final Answer Step' : `Step ${idx + 1}`}
+            </span>
+            <div class="flex items-center gap-1.5">
+              <button onclick="jumpToStep(${idx})" class="px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-[11px] font-bold text-slate-300">Preview</button>
+              ${APP_STATE.steps.length > 1 ? `<button onclick="deleteStep(${idx})" class="px-2 py-1 rounded-lg bg-red-500/15 text-red-300 text-[11px] font-bold">✕</button>` : ''}
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input
+              type="text"
+              value="${st.formula.replace(/"/g, '&quot;')}"
+              oninput="updateStepField(${idx}, 'formula', this.value)"
+              placeholder="Formula / Calculation"
+              class="bg-navy-900 border border-white/10 rounded-xl px-3 py-2 font-mono text-xs sm:text-sm font-bold text-white focus:border-neon-cyan focus:outline-none"
+            />
+            <input
+              type="text"
+              value="${(st.subFormula || '').replace(/"/g, '&quot;')}"
+              oninput="updateStepField(${idx}, 'subFormula', this.value)"
+              placeholder="Short visual hint"
+              class="bg-navy-900 border border-white/10 rounded-xl px-3 py-2 text-xs text-slate-300 focus:border-neon-cyan focus:outline-none"
+            />
+          </div>
+          <input
+            type="text"
+            value="${(st.narration || '').replace(/"/g, '&quot;')}"
+            oninput="updateStepField(${idx}, 'narration', this.value)"
+            placeholder="Custom spoken explanation / subtitle..."
+            class="w-full bg-navy-900 border border-white/10 rounded-xl px-3 py-2 text-xs text-slate-200 focus:border-neon-yellow focus:outline-none"
+          />
+        </div>
+      `).join("");
+    }
+
+    function updateStepField(idx, field, val) {
+      if (APP_STATE.steps[idx]) {
+        APP_STATE.steps[idx][field] = val;
+        renderVideoFrame(0);
+      }
+    }
+
+    function deleteStep(idx) {
+      APP_STATE.steps.splice(idx, 1);
+      renderStepsEditor();
+      updateTimelineUI();
+      renderVideoFrame(0);
+    }
+
+    function jumpToStep(idx) {
+      APP_STATE.currentTime = idx * APP_STATE.stepDuration + 0.1;
+      APP_STATE.lastSpokenStepIndex = idx;
+      updateTimelineUI();
+      renderVideoFrame(0);
+      speakText(APP_STATE.steps[idx]?.narration);
+    }
+
+    function triggerSolve(autoPlay = true) {
+      const input = document.getElementById("mathInput").value;
+      try {
+        const solved = solveMathProblem(input, APP_STATE.lang);
+        APP_STATE.question = solved.question;
+        APP_STATE.category = solved.category;
+        APP_STATE.verifiedAnswer = solved.verifiedAnswer;
+        APP_STATE.steps = solved.steps;
+
+        document.getElementById("verifiedText").textContent = `${I18N[APP_STATE.lang].verified} (${solved.verifiedAnswer})`;
+        renderStepsEditor();
+        resetPlayback(autoPlay);
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    }
+
+    function quickFill(expr) {
+      document.getElementById("mathInput").value = expr;
+      triggerSolve(true);
+    }
+
+    function setAspectRatio(ratio) {
+      APP_STATE.aspectRatio = ratio;
+      const container = document.getElementById("canvasStageContainer");
+      const btn916 = document.getElementById("btnAspect916");
+      const btn169 = document.getElementById("btnAspect169");
+
+      if (ratio === "9:16") {
+        container.style.aspectRatio = "9 / 16";
+        container.style.maxHeight = "62vh";
+        btn916.className = "px-2.5 py-1 rounded-lg text-xs font-bold transition bg-neon-cyan text-navy-950 shadow";
+        btn169.className = "px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white";
+      } else {
+        container.style.aspectRatio = "16 / 9";
+        container.style.maxHeight = "44vh";
+        btn169.className = "px-2.5 py-1 rounded-lg text-xs font-bold transition bg-neon-cyan text-navy-950 shadow";
+        btn916.className = "px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white";
+      }
+      updateCanvasResolution(1.0);
+      renderVideoFrame(0);
+    }
+
+    function setLanguage(lang) {
+      APP_STATE.lang = lang;
+      document.getElementById("quickLangSelect").value = lang;
+      ["en", "hi", "brx"].forEach(code => {
+        const card = document.getElementById(`langCard-${code}`);
+        if (card) {
+          card.className = code === lang
+            ? "lang-card p-3 rounded-2xl border border-neon-cyan bg-neon-cyan/15 text-left transition"
+            : "lang-card p-3 rounded-2xl border border-white/10 bg-white/5 text-left transition";
+        }
+      });
+      triggerSolve(false);
+      showToast(`Language switched to ${lang === 'en' ? 'English' : lang === 'hi' ? 'Hindi' : 'Bodo'}`, "info");
+    }
+
+    function applyColorPreset(bg, primary, accent, highlight) {
+      APP_STATE.colors = { bg, primary, accent, highlight };
+      document.getElementById("colorPrimaryInput").value = primary;
+      document.getElementById("colorAccentInput").value = accent;
+      document.getElementById("colorHighlightInput").value = highlight;
+      renderVideoFrame(0);
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+      document.getElementById(`tab-${tabName}`).classList.remove("hidden");
+      document.querySelectorAll(".studio-tab").forEach(btn => {
+        const isTarget = btn.dataset.tab === tabName;
+        btn.className = isTarget
+          ? "studio-tab py-2 px-2 rounded-xl text-xs sm:text-sm font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition bg-neon-cyan/20 text-neon-cyan border border-neon-cyan/30"
+          : "studio-tab py-2 px-2 rounded-xl text-xs sm:text-sm font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition text-slate-300 hover:bg-white/5";
+      });
+    }
+
+    // Local Storage Project Management
+    const STORAGE_KEY = "hb_ai_maths_projects_v1";
+
+    function getSavedProjects() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function updateSavedBadge() {
+      document.getElementById("savedCountBadge").textContent = getSavedProjects().length;
+    }
+
+    function saveCurrentProject() {
+      const list = getSavedProjects();
+      const proj = {
+        id: Date.now(),
+        savedAt: new Date().toLocaleString(),
+        question: APP_STATE.question,
+        category: APP_STATE.category,
+        verifiedAnswer: APP_STATE.verifiedAnswer,
+        lang: APP_STATE.lang,
+        aspectRatio: APP_STATE.aspectRatio,
+        channelName: APP_STATE.channelName,
+        colors: { ...APP_STATE.colors },
+        steps: JSON.parse(JSON.stringify(APP_STATE.steps))
+      };
+      list.unshift(proj);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 25)));
+      updateSavedBadge();
+      showToast(`Saved "${APP_STATE.question}" locally!`, "success");
+    }
+
+    function renderSavedProjectsModal() {
+      const list = getSavedProjects();
+      const container = document.getElementById("savedProjectsList");
+      if (!list.length) {
+        container.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">No saved projects yet. Tap the Save icon under the video preview to store projects on this device!</div>`;
+        return;
+      }
+      container.innerHTML = list.map(p => `
+        <div class="p-3 rounded-2xl bg-navy-950 border border-white/10 flex items-center justify-between gap-2">
+          <div>
+            <div class="font-mono font-extrabold text-sm text-neon-yellow">${p.question} <span class="text-xs text-slate-400 font-sans">(${p.aspectRatio})</span></div>
+            <div class="text-[11px] text-slate-400">${p.category} • ${p.savedAt}</div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="loadSavedProject(${p.id})" class="px-3 py-1.5 rounded-xl bg-neon-cyan text-navy-950 text-xs font-extrabold">Load</button>
+            <button onclick="deleteSavedProject(${p.id})" class="px-2.5 py-1.5 rounded-xl bg-red-500/20 text-red-300 text-xs font-bold">✕</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function loadSavedProject(id) {
+      const proj = getSavedProjects().find(p => p.id === id);
+      if (!proj) return;
+      APP_STATE.question = proj.question;
+      APP_STATE.category = proj.category;
+      APP_STATE.verifiedAnswer = proj.verifiedAnswer;
+      APP_STATE.lang = proj.lang || "en";
+      APP_STATE.channelName = proj.channelName || "HB Maths Tricks";
+      APP_STATE.colors = proj.colors || APP_STATE.colors;
+      APP_STATE.steps = proj.steps;
+
+      document.getElementById("mathInput").value = proj.question;
+      document.getElementById("channelNameInput").value = APP_STATE.channelName;
+      document.getElementById("verifiedText").textContent = `Verified ✓ (${proj.verifiedAnswer})`;
+      setAspectRatio(proj.aspectRatio || "9:16");
+      renderStepsEditor();
+      resetPlayback(true);
+      closeModal("projectsModal");
+      showToast(`Loaded "${proj.question}"`, "success");
+    }
+
+    function deleteSavedProject(id) {
+      const filtered = getSavedProjects().filter(p => p.id !== id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(filtered));
+      updateSavedBadge();
+      renderSavedProjectsModal();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add("hidden");
+    }
+
+    let toastTimeout;
+    function showToast(msg, type = "info") {
+      const banner = document.getElementById("toastBanner");
+      const icon = document.getElementById("toastIcon");
+      const text = document.getElementById("toastMessage");
+      text.textContent = msg;
+      banner.classList.remove("hidden", "bg-red-950/90", "border-red-400/40", "text-red-100", "bg-emerald-950/90", "border-emerald-400/40", "text-emerald-100", "bg-navy-900/95", "border-neon-cyan/40", "text-slate-100");
+      if (type === "error") {
+        icon.textContent = "⚠️";
+        banner.classList.add("bg-red-950/90", "border-red-400/40", "text-red-100");
+      } else if (type === "success") {
+        icon.textContent = "✅";
+        banner.classList.add("bg-emerald-950/90", "border-emerald-400/40", "text-emerald-100");
+      } else {
+        icon.textContent = "💡";
+        banner.classList.add("bg-navy-900/95", "border-neon-cyan/40", "text-slate-100");
+      }
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(hideToast, 4200);
+    }
+
+    function hideToast() {
+      document.getElementById("toastBanner").classList.add("hidden");
+    }
+
+    // =========================================================================
+    // 10. INITIALIZATION & EVENT LISTENERS
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      updateCanvasResolution(1.0);
+      detectSupportedVideoFormats();
+      renderTemplates("all");
+      updateSavedBadge();
+
+      // Tab buttons
+      document.querySelectorAll(".studio-tab").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      // Solver & AI buttons
+      document.getElementById("btnSolveGenerate").addEventListener("click", () => triggerSolve(true));
+      document.getElementById("mathInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") triggerSolve(true);
+      });
+      document.getElementById("btnAiEnhance").addEventListener("click", enhanceWithGeminiAI);
+
+      document.getElementById("btnAddCustomStep").addEventListener("click", () => {
+        APP_STATE.steps.push({
+          formula: "New Calculation Step",
+          subFormula: "Custom Note",
+          narration: "Next calculation step.",
+          boxHighlight: true
+        });
+        renderStepsEditor();
+        updateTimelineUI();
+      });
+
+      // Language selectors
+      document.getElementById("quickLangSelect").addEventListener("change", (e) => setLanguage(e.target.value));
+
+      // Transport controls
+      document.getElementById("btnPlayPause").addEventListener("click", () => {
+        const totalDur = APP_STATE.steps.length * APP_STATE.stepDuration;
+        if (!APP_STATE.isPlaying && APP_STATE.currentTime >= totalDur - 0.05) {
+          resetPlayback(true);
+        } else {
+          setPlayingState(!APP_STATE.isPlaying);
+        }
+      });
+      document.getElementById("btnRestart").addEventListener("click", () => resetPlayback(true));
+      document.getElementById("btnPrevStep").addEventListener("click", () => {
+        const curIdx = Math.floor(APP_STATE.currentTime / APP_STATE.stepDuration);
+        jumpToStep(Math.max(0, curIdx - 1));
+      });
+      document.getElementById("btnNextStep").addEventListener("click", () => {
+        const curIdx = Math.floor(APP_STATE.currentTime / APP_STATE.stepDuration);
+        jumpToStep(Math.min(APP_STATE.steps.length - 1, curIdx + 1));
+      });
+      document.getElementById("timelineScrubber").addEventListener("input", (e) => {
+        const totalDur = APP_STATE.steps.length * APP_STATE.stepDuration;
+        APP_STATE.currentTime = (parseInt(e.target.value, 10) / 1000) * totalDur;
+        updateTimelineUI();
+        renderVideoFrame(0);
+      });
+
+      // Voice settings
+      document.getElementById("toggleTts").addEventListener("change", (e) => {
+        APP_STATE.ttsEnabled = e.target.checked;
+        if (!APP_STATE.ttsEnabled && "speechSynthesis" in window) window.speechSynthesis.cancel();
+        renderVideoFrame(0);
+      });
+      document.getElementById("voiceGenderSelect").addEventListener("change", (e) => {
+        APP_STATE.voiceGender = e.target.value;
+      });
+      document.getElementById("systemVoiceSelect").addEventListener("change", (e) => {
+        APP_STATE.selectedVoiceURI = e.target.value;
+      });
+      document.getElementById("ttsRateSlider").addEventListener("input", (e) => {
+        APP_STATE.ttsRate = parseFloat(e.target.value);
+        document.getElementById("ttsRateLabel").textContent = `${APP_STATE.ttsRate.toFixed(2)}x`;
+      });
+      document.getElementById("btnTestVoice").addEventListener("click", () => {
+        const sample = APP_STATE.steps[0]?.narration || "Welcome to HB AI Maths Video Maker!";
+        speakText(sample);
+      });
+
+      // Design & Branding controls
+      document.getElementById("channelNameInput").addEventListener("input", (e) => {
+        APP_STATE.channelName = e.target.value;
+        renderVideoFrame(0);
+      });
+      document.getElementById("channelLogoInput").addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            APP_STATE.logoImage = img;
+            renderVideoFrame(0);
+            showToast("Channel logo updated!", "success");
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+      document.getElementById("btnClearLogo").addEventListener("click", () => {
+        APP_STATE.logoImage = null;
+        document.getElementById("channelLogoInput").value = "";
+        renderVideoFrame(0);
+      });
+      document.getElementById("animSpeedSlider").addEventListener("input", (e) => {
+        APP_STATE.animSpeed = parseFloat(e.target.value);
+        document.getElementById("animSpeedLabel").textContent = `${APP_STATE.animSpeed.toFixed(1)}x`;
+      });
+      document.getElementById("stepDurationSlider").addEventListener("input", (e) => {
+        APP_STATE.stepDuration = parseFloat(e.target.value);
+        document.getElementById("stepDurationLabel").textContent = `${APP_STATE.stepDuration.toFixed(1)}s`;
+        updateTimelineUI();
+      });
+      document.getElementById("colorPrimaryInput").addEventListener("input", (e) => {
+        APP_STATE.colors.primary = e.target.value;
+        renderVideoFrame(0);
+      });
+      document.getElementById("colorAccentInput").addEventListener("input", (e) => {
+        APP_STATE.colors.accent = e.target.value;
+        renderVideoFrame(0);
+      });
+      document.getElementById("colorHighlightInput").addEventListener("input", (e) => {
+        APP_STATE.colors.highlight = e.target.value;
+        renderVideoFrame(0);
+      });
+
+      // Export & Modals
+      document.getElementById("btnStartExport").addEventListener("click", exportRenderedVideo);
+      document.getElementById("btnQuickExportTop").addEventListener("click", () => {
+        switchTab("export");
+        exportRenderedVideo();
+      });
+      document.getElementById("btnSaveProject").addEventListener("click", saveCurrentProject);
+      document.getElementById("btnProjectsModal").addEventListener("click", () => {
+        renderSavedProjectsModal();
+        document.getElementById("projectsModal").classList.remove("hidden");
+      });
+      document.getElementById("btnGuideModal").addEventListener("click", () => {
+        document.getElementById("guideModal").classList.remove("hidden");
+      });
+
+      // Initial default problem solve & start render loop
+      triggerSolve(false);
+      requestAnimationFrame(animationLoop);
+    });
+  </script>
+</body>
+</html>
+```
